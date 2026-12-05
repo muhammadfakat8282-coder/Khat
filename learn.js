@@ -30,10 +30,11 @@ LS.forEach(L=>L.L=L.l?L.l.split(' '):[]);
 // state
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const yday=()=>{const d=new Date();d.setDate(d.getDate()-1);return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
-let S={done:{},xp:0,streak:0,last:'',hearts:5,hd:'',dx:0,dd:''};
+let S={done:{},xp:0,streak:0,last:'',hearts:10,hd:'',dx:0,dd:''};
 try{Object.assign(S,JSON.parse(localStorage.getItem('khat-learn'))||{})}catch(e){}
+const MAXH=10;if(!S.h10){S.hearts=Math.min(MAXH,(S.hearts??5)+5);S.h10=1}
 const save=()=>{try{localStorage.setItem('khat-learn',JSON.stringify(S))}catch(e){}};
-const norm=()=>{const t=today();if(S.hd!==t){S.hearts=5;S.hd=t}if(S.dd!==t){S.dx=0;S.dd=t}if(S.last!==t&&S.last!==yday())S.streak=0};
+const norm=()=>{const t=today();if(S.hd!==t){S.hearts=MAXH;S.hd=t}if(S.dd!==t){S.dx=0;S.dd=t}if(S.last!==t&&S.last!==yday())S.streak=0};
 const GOAL=20;
 // mascot: a little snow leopard
 const pal=(mood='')=>`<svg class="pal ${mood}" viewBox="0 0 120 120" aria-hidden="true"><g><path d="M22 40 30 14 50 30Z M98 40 90 14 70 30Z" fill="#cfd5da" stroke="#5b6670" stroke-width="3" stroke-linejoin="round"/><path d="M29 33 32 21 42 29Z M91 33 88 21 78 29Z" fill="#f2b8c0"/>
@@ -50,7 +51,7 @@ const drawPath=()=>{norm();const box=$('#lpath');if(!box)return;const cur=LS.fin
  const ring=Math.min(1,S.dx/GOAL),C=2*Math.PI*15;
  $('#lstat').innerHTML=`<span class="st fire${S.last===today()?' on':''}" title="Рӯзҳои пай дар пай">${ICON.fire}<b>${S.streak}</b></span><span class="st xp" title="Хол (XP)">${ICON.star}<b>${S.xp}</b></span><span class="st hp" title="Ҷон">${ICON.heart}<b>${S.hearts}</b></span><span class="st goal" title="Ҳадафи рӯз"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ring)}" transform="rotate(-90 18 18)"/></svg><b>${Math.min(S.dx,GOAL)}/${GOAL}</b></span>`;
  const nd=Object.keys(S.done).length;
- let h=`<div class="unit"><div><small>Қисми 1</small><h3>Алифбои форсӣ</h3><p>${nd} аз ${LS.length} дарс</p></div><button class="ubtn" id="lPrac"${nd||S.hearts<5?'':' disabled'}>Такрор</button></div><div class="nodes">`;
+ let h=`<div class="unit"><div><small>Қисми 1</small><h3>Алифбои форсӣ</h3><p>${nd} аз ${LS.length} дарс</p></div><button class="ubtn" id="lPrac"${nd||S.hearts<MAXH?'':' disabled'}>Такрор</button></div><div class="nodes">`;
  LS.forEach((L,i)=>{const x=Math.round(Math.sin(i*1.05)*78),st=S.done[i]?'done':i===cur?'cur':unlocked(i)?'open':'lock';
   const g=L.L.length?L.L.slice(0,3).join(''):'★';
   h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${i+1}: ${esc(L.t)}"><span class="g" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${i+1}. ${esc(L.t)}</span></div>`;
@@ -122,10 +123,10 @@ const onBtn=()=>{if(!R)return;const q=R.q[R.n];
 const fail=()=>{lx().querySelector('.lx-body').innerHTML=`<div class="end">${pal('sad')}<h3>Ҷонҳо тамом шуданд</h3><p>Ҳеҷ гап не! Хатоҳо роҳи омӯзиш аст. «Такрор» кунед, то ҷонҳо пур шаванд.</p></div>`;
  const F=lx().querySelector('.lx-foot');F.className='lx-foot';F.querySelector('.fb').innerHTML='';const b=$('#lChk');b.textContent='Ба харита';b.disabled=false;b.onclick=e=>{e.stopImmediatePropagation();close()};b.removeEventListener('click',onBtn)};
 const finish=()=>{const t=today(),perfect=R.err===0;let xp=R.prac?5:(S.done[R.i]?5:10)+(perfect?5:0);
- if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t}S.xp+=xp;S.dx+=xp;if(R.prac)S.hearts=5;else S.done[R.i]=1;save();
+ if(S.last!==t){S.streak=S.last===yday()?S.streak+1:1;S.last=t}S.xp+=xp;S.dx+=xp;if(R.prac)S.hearts=MAXH;else S.done[R.i]=1;save();
  const acc=Math.round(100*R.total/Math.max(1,R.total+R.err));
  lx().querySelector('.bar i').style.width='100%';
- lx().querySelector('.lx-body').innerHTML=`<div class="end">${confetti()}${pal('happy')}<h3>${R.prac?'Такрор тамом шуд!':perfect?'Бехато! Офарин!':'Дарс тамом шуд!'}</h3>${R.prac?'<p>Ҷонҳо пур шуданд ❤</p>':''}<div class="cards"><div class="sc gold"><small>Хол</small><b>${ICON.star} +${xp}</b></div><div class="sc grn"><small>Дақиқӣ</small><b>${acc}%</b></div><div class="sc red"><small>Пай дар пай</small><b>${ICON.fire} ${S.streak}</b></div></div></div>`;
+ lx().querySelector('.lx-body').innerHTML=`<div class="end">${confetti()}${pal('happy')}<h3>${R.prac?'Такрор тамом шуд!':perfect?'Бехато! Офарин!':'Дарс тамом шуд!'}</h3>${R.prac?'<p>Ҷонҳо пур шуданд ❤ (10)</p>':''}<div class="cards"><div class="sc gold"><small>Хол</small><b>${ICON.star} +${xp}</b></div><div class="sc grn"><small>Дақиқӣ</small><b>${acc}%</b></div><div class="sc red"><small>Пай дар пай</small><b>${ICON.fire} ${S.streak}</b></div></div></div>`;
  const F=lx().querySelector('.lx-foot');F.className='lx-foot';F.querySelector('.fb').innerHTML='';const b=$('#lChk');b.removeEventListener('click',onBtn);b.textContent='Идома';b.disabled=false;b.onclick=()=>close()};
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return'';const c=['#e3ab1b','#b3121c','#0a7a3c','#f2b8c0','#9fd3c7'];let h='<div class="conf" aria-hidden="true">';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`;return h+'</div>'};
 const modal=html=>{const m=document.createElement('div');m.className='lmod';m.innerHTML=`<div class="lmb" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(m);
