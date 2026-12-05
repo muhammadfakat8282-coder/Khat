@@ -50,7 +50,7 @@ const drawPath=()=>{norm();const box=$('#lpath');if(!box)return;const cur=LS.fin
  const ring=Math.min(1,S.dx/GOAL),C=2*Math.PI*15;
  $('#lstat').innerHTML=`<span class="st fire${S.last===today()?' on':''}" title="Рӯзҳои пай дар пай">${ICON.fire}<b>${S.streak}</b></span><span class="st xp" title="Хол (XP)">${ICON.star}<b>${S.xp}</b></span><span class="st hp" title="Ҷон">${ICON.heart}<b>${S.hearts}</b></span><span class="st goal" title="Ҳадафи рӯз"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ring)}" transform="rotate(-90 18 18)"/></svg><b>${Math.min(S.dx,GOAL)}/${GOAL}</b></span>`;
  const nd=Object.keys(S.done).length;
- let h=`<div class="unit"><div><small>Қисми 1</small><h3>Алифбои форсӣ</h3><p>${nd} аз ${LS.length} дарс</p></div><button class="ubtn" id="lPrac"${nd?'':' disabled'}>Такрор</button></div><div class="nodes">`;
+ let h=`<div class="unit"><div><small>Қисми 1</small><h3>Алифбои форсӣ</h3><p>${nd} аз ${LS.length} дарс</p></div><button class="ubtn" id="lPrac"${nd||S.hearts<5?'':' disabled'}>Такрор</button></div><div class="nodes">`;
  LS.forEach((L,i)=>{const x=Math.round(Math.sin(i*1.05)*78),st=S.done[i]?'done':i===cur?'cur':unlocked(i)?'open':'lock';
   const g=L.L.length?L.L.slice(0,3).join(''):'★';
   h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${i+1}: ${esc(L.t)}"><span class="g" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${i+1}. ${esc(L.t)}</span></div>`;
@@ -73,7 +73,7 @@ const mkLesson=i=>{const L=LS[i],K=known(i),Q=[],ex=[];
  ws.filter(w=>[...w[0]].length<=6).slice(4,6).forEach(w=>ex.push({k:'build',w,ex:pickN(K.L.filter(l=>!w[0].includes(l)),3)}));
  if(L.s){ex.push({k:'match',pairs:pickN(L.w.filter(w=>!ex.some(e=>e.pairs?.includes(w))),4)});L.s.forEach(s=>ex.push({k:'order',s}))}
  return Q.concat(shuf(ex))};
-const mkPractice=()=>{const ids=Object.keys(S.done).map(Number);let all=[];for(const i of ids)all.push(...mkLesson(i).filter(q=>q.k!=='intro'));return pickN(all,10)};
+const mkPractice=()=>{let ids=Object.keys(S.done).map(Number);if(!ids.length)ids=[0];let all=[];for(const i of ids)all.push(...mkLesson(i).filter(q=>q.k!=='intro'));return pickN(all,10)};
 // ---------- lesson runner ----------
 let R=null;
 const lx=()=>$('#lx');
