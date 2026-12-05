@@ -12,7 +12,7 @@ const LT={'ا':['а / о','дар оғоз «а», дар мобайн «о»','
 'ج':['ҷ','','جان','ҷон'],'چ':['ч','ج бо се нуқта','چای','чой'],'خ':['х','нуқта дар боло','خوب','хуб'],'ح':['ҳ','бе нуқта','حال','ҳол'],
 'ف':['ф','як нуқта','برف','барф'],'ق':['қ','ду нуқта','قلم','қалам'],'غ':['ғ','нуқта дар боло','باغ','боғ'],'ع':['ъ','бе нуқта; гоҳо садо надорад','شعر','шеър'],
 'ه':['ҳ / а','дар охир аксар «а»: خانه хона','ماه','моҳ'],
-'ص':['с','дар калимаҳои арабӣ','صد','сад'],'ض':['з','дар калимаҳои арабӣ','رضا','Ризо'],'ط':['т','дар калимаҳои арабӣ','خط','хат'],'ظ':['з','дар калимаҳои арабӣ','نظر','назар'],'ث':['с','дар калимаҳои арабӣ','ثروت','сарват'],'ذ':['з','дар калимаҳои арабӣ','ذکر','зикр']};
+'ص':['с','ҳамсадои س','صد','сад'],'ض':['з','ҳамсадои ز','رضا','Ризо'],'ط':['т','ҳамсадои ت','خط','хат'],'ظ':['з','ҳамсадои ز','نظر','назар'],'ث':['с','ҳамсадои س','ثروت','сарват'],'ذ':['з','ҳамсадои ز','ذکر','зикр']};
 const NJ=new Set([...'اآدذرزژو']);
 const LS=[
  {t:'Аввалин ҳарфҳо',l:'ا آ ب د ر',w:[['آب','об'],['باد','бод'],['بد','бад'],['در','дар'],['بر','бар'],['درد','дард'],['دار','дор'],['بار','бор'],['ابر','абр'],['برادر','бародар']]},
@@ -23,9 +23,56 @@ const LS=[
  {t:'Оилаи ج',l:'ج چ خ ح',w:[['جان','ҷон'],['چشم','чашм'],['خوب','хуб'],['چای','чой'],['حال','ҳол'],['جوان','ҷавон'],['خاک','хок'],['چرخ','чарх'],['خورشید','хуршед'],['حرف','ҳарф'],['جنگ','ҷанг'],['درخت','дарахт']]},
  {t:'Ҳарфҳои нав',l:'ف ق غ ع',w:[['فردا','фардо'],['قلم','қалам'],['باغ','боғ'],['عشق','ишқ'],['قند','қанд'],['فکر','фикр'],['غم','ғам'],['علم','илм'],['قلب','қалб'],['شعر','шеър'],['برف','барф']]},
  {t:'Ҳарфи ه',l:'ه',w:[['خانه','хона'],['کوه','кӯҳ'],['ماه','моҳ'],['شاه','шоҳ'],['نامه','нома'],['میوه','мева'],['هوا','ҳаво'],['همه','ҳама'],['راه','роҳ'],['بچه','бача'],['ستاره','ситора']]},
- {t:'Ҳарфҳои арабӣ',l:'ص ض ط ظ ث ذ',w:[['صبح','субҳ'],['طلا','тилло'],['ثروت','сарват'],['ذکر','зикр'],['صد','сад'],['طبیب','табиб'],['حاضر','ҳозир'],['نظر','назар'],['خط','хат'],['صدا','садо'],['ظرف','зарф']]},
+ {t:'Ҳарфҳои ҳамсадо',l:'ص ض ط ظ ث ذ',w:[['صبح','субҳ'],['طلا','тилло'],['ثروت','сарват'],['ذکر','зикр'],['صد','сад'],['طبیب','табиб'],['حاضر','ҳозир'],['نظر','назар'],['خط','хат'],['صدا','садо'],['ظرف','зарф']]},
  {t:'Номҳои ватан',l:'',w:[['تاجیکستان','Тоҷикистон'],['دوشنبه','Душанбе'],['سمرقند','Самарқанд'],['بخارا','Бухоро'],['خجند','Хуҷанд'],['پامیر','Помир'],['سلام','салом'],['رودکی','Рӯдакӣ'],['فردوسی','Фирдавсӣ'],['ایران','Эрон']],
   s:[['بوی جوی مولیان آید همی','Бӯи ҷӯи Мӯлиён ояд ҳаме'],['یاد یار مهربان آید همی','Ёди ёри меҳрубон ояд ҳаме']]}];
+
+// ---- Қисми 2: words and sentences ----
+const U2=[
+ {t:'Салом ва хайр',g:'سلام',rule:'Дар хати форсӣ садонокҳои кӯтоҳ (а, и, у) аксар навишта намешаванд. «Раҳмат» танҳо бо ҳарфҳои р-ҳ-м-т навишта мешавад: رحمت.',
+  w:[['سلام','салом'],['خداحافظ','худоҳофиз'],['رحمت','раҳмат'],['بلی','бале'],['خوش','хуш'],['ممنون','мамнун'],['ببخشید','бубахшед'],['آمدید','омадед']],
+  s:[['خوش آمدید','Хуш омадед'],['صبح بخیر','Субҳ ба хайр'],['حال شما چه طور است','Ҳоли шумо чӣ тавр аст']],
+  sp:[['سلام','صلام'],['رحمت','رهمت'],['خداحافظ','خداهافظ']]},
+ {t:'Оила',g:'پدر',rule:'Дар баъзе калимаҳо пас аз «х» як و ҳаст, ки хонда намешавад: хоҳар → خواهر, хоб → خواب, хеш → خویش.',
+  w:[['پدر','падар'],['مادر','модар'],['برادر','бародар'],['خواهر','хоҳар'],['پسر','писар'],['دختر','духтар'],['خانواده','хонавода'],['فرزند','фарзанд'],['شوهر','шавҳар']],
+  s:[['این پدر من است','Ин падари ман аст'],['خواهر من خوب است','Хоҳари ман хуб аст']],
+  sp:[['خواهر','خاهر'],['خانواده','خانوادا'],['شوهر','شوحر']]},
+ {t:'Рақамҳо',g:'۱۲',rule:'Рақамҳои форсӣ: ۰ ۱ ۲ ۳ ۴ ۵ ۶ ۷ ۸ ۹. Онҳо ҳатто дар матни форсӣ аз чап ба рост навишта мешаванд: ۱۲ = 12.',
+  w:[['یک','як'],['دو','ду'],['سه','се'],['چهار','чор'],['پنج','панҷ'],['شش','шаш'],['هفت','ҳафт'],['هشت','ҳашт'],['ده','даҳ']],
+  dg:[['۱','1'],['۲','2'],['۳','3'],['۴','4'],['۵','5'],['۶','6'],['۷','7'],['۸','8'],['۹','9'],['۱۰','10'],['۲۵','25'],['۱۹۹۱','1991']],
+  s:[['من ده سال دارم','Ман даҳ сол дорам']],
+  sp:[['هفت','حفت'],['پنج','پنچ'],['هشت','حشت']]},
+ {t:'Ранг ва вақт',g:'رنگ',rule:'«Ӯ» бо و навишта мешавад: имрӯз → امروز, дирӯз → دیروز. «У»-и кӯтоҳ аксар навишта намешавад: сурх → سرخ, гул → گل.',
+  w:[['سرخ','сурх'],['سفید','сафед'],['سیاه','сиёҳ'],['زرد','зард'],['کبود','кабуд'],['امروز','имрӯз'],['دیروز','дирӯз'],['ساعت','соат'],['رنگ','ранг']],
+  s:[['امروز هوا خوب است','Имрӯз ҳаво хуб аст'],['گل سرخ زیباست','Гули сурх зебост']],
+  sp:[['سیاه','سیا'],['سفید','صفید'],['امروز','امرز']]},
+ {t:'Пасванди ‑ҳо',g:'ها',rule:'«‑ҳо» бо ها навишта мешавад ва бо нимфосила аз калима ҷудо мешавад: китобҳо → کتاب‌ها. «‑он» бо ان: дӯстон → دوستان.',
+  w:[['کتاب‌ها','китобҳо'],['گل‌ها','гулҳо'],['دست‌ها','дастҳо'],['خانه‌ها','хонаҳо'],['درخت‌ها','дарахтҳо'],['دوستان','дӯстон'],['کودکان','кӯдакон'],['مردم','мардум']],
+  s:[['کتاب‌ها روی میز است','Китобҳо рӯи миз аст'],['گل‌ها زیبا هستند','Гулҳо зебо ҳастанд']],
+  sp:[['کتاب‌ها','کتابحا'],['خانه‌ها','خانحا'],['درخت‌ها','درختهو']]},
+ {t:'Пешванди ме‑',g:'می',rule:'«Ме‑» ҳамеша می навишта мешавад ва бо нимфосила ҷудо мешавад: мехонам → می‌خوانم, мекунам → می‌کنم.',
+  w:[['می‌روم','меравам'],['می‌خوانم','мехонам'],['می‌کنم','мекунам'],['می‌گویم','мегӯям'],['می‌آیم','меоям'],['می‌دانم','медонам'],['می‌نویسم','менависам'],['می‌خورم','мехӯрам']],
+  s:[['من به مکتب می‌روم','Ман ба мактаб меравам'],['او کتاب می‌خواند','Ӯ китоб мехонад']],
+  sp:[['می‌خوانم','می‌خانم'],['می‌دانم','مه‌دانم'],['می‌نویسم','می‌نوسم']]},
+ {t:'Изофа',g:'کتاب من',rule:'Изофаи «‑и» навишта намешавад: китоби ман → کتاب من. Агар калима бо «‑а» тамом шавад, болои ه ҳамзаи хурд меояд: хонаи ман → خانهٔ من.',
+  w:[['کتاب من','китоби ман'],['دوست خوب','дӯсти хуб'],['شهر ما','шаҳри мо'],['زبان تاجیکی','забони тоҷикӣ'],['خانهٔ ما','хонаи мо'],['نام شما','номи шумо']],
+  s:[['کتاب من کجاست','Китоби ман куҷост'],['زبان مادری من تاجیکی است','Забони модарии ман тоҷикӣ аст']],
+  sp:[['کتاب من','کتابی من'],['دوست خوب','دوستی خوب'],['شهر ما','شهری ما']]},
+ {t:'Як садо, чанд ҳарф',g:'س ص',rule:'Садои «с» се ҳарф дорад: س ص ث. «З» — чор: ز ذ ض ظ. «Ҳ» — ду: ه ح. «Т» — ду: ت ط. Кадомаш меояд — калимаро ҳамин тавр ёд гиред.',
+  w:[['صبح','субҳ'],['صد','сад'],['ساعت','соат'],['ثانیه','сония'],['حرف','ҳарф'],['هوا','ҳаво'],['صدا','садо'],['حاضر','ҳозир'],['هفته','ҳафта'],['زمان','замон']],
+  s:[['صبح ساعت هفت','Субҳ соати ҳафт']],
+  sp:[['صبح','سبح'],['ساعت','صاعت'],['حرف','هرف'],['هفته','حفته']]},
+ {t:'Ҷумлаҳои кӯтоҳ',g:'است',rule:'«Аст» → است, «ҳастам» → هستم. Дар ҷумлаи форсӣ ҳам, мисли тоҷикӣ, феъл дар охир меояд.',
+  w:[['دانشجو','донишҷӯ'],['نام','ном'],['معلم','муаллим'],['سرد','сард'],['هستم','ҳастам'],['هستیم','ҳастем'],['است','аст']],
+  s:[['من دانشجو هستم','Ман донишҷӯ ҳастам'],['نام من علی است','Номи ман Алӣ аст'],['ما از تاجیکستان هستیم','Мо аз Тоҷикистон ҳастем'],['او معلم است','Ӯ муаллим аст'],['هوا سرد است','Ҳаво сард аст']],
+  sp:[['است','اصت'],['هستم','حستم'],['معلم','موعلم']]},
+ {t:'Зарбулмасалҳо',g:'☆',rule:'Зарбулмасалҳо дар ҳарду хат як хел маъно доранд: забон як аст, танҳо хат дигар.',
+  w:[['قطره','қатра'],['دریا','дарё'],['نیکو','некӯ'],['حرکت','ҳаракат'],['برکت','баракат'],['بام','бом'],['دیر','дер']],
+  s:[['از تو حرکت از خدا برکت','Аз ту ҳаракат, аз Худо баракат'],['دیر آید درست آید','Дер ояд, дуруст ояд'],['دوست آن باشد که گیرد دست دوست','Дӯст он бошад, ки гирад дасти дӯст'],['هر که بامش بیش برفش بیشتر','Ҳар ки бомаш беш, барфаш бештар'],['قطره قطره جمع گردد وانگهی دریا شود','Қатра-қатра ҷамъ гардад, вангаҳе дарё шавад']],
+  sp:[['دریا','دریه'],['حرکت','هرکت'],['برکت','برکط']]}];
+U2.forEach(L=>{L.u=2;LS.push(L)});
+const UNITS=[{n:1,a:0,t:'Алифбои форсӣ'},{n:2,a:10,t:'Калимаҳо ва ҷумлаҳо'}];
+const nz=t=>t.toLowerCase().replace(/[.,!?«»"'\-‑–—:;]/g,' ').replace(/[ҳ]/g,'х').replace(/ҷ/g,'ч').replace(/ӯ/g,'у').replace(/ӣ/g,'и').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/\s+/g,' ').trim();
 LS.forEach(L=>L.L=L.l?L.l.split(' '):[]);
 // state
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
@@ -51,13 +98,13 @@ const drawPath=()=>{norm();const box=$('#lpath');if(!box)return;const cur=LS.fin
  const ring=Math.min(1,S.dx/GOAL),C=2*Math.PI*15;
  $('#lstat').innerHTML=`<span class="st fire${S.last===today()?' on':''}" title="Рӯзҳои пай дар пай">${ICON.fire}<b>${S.streak}</b></span><span class="st xp" title="Хол (XP)">${ICON.star}<b>${S.xp}</b></span><span class="st hp" title="Ҷон">${ICON.heart}<b>${S.hearts}</b></span><span class="st goal" title="Ҳадафи рӯз"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ring)}" transform="rotate(-90 18 18)"/></svg><b>${Math.min(S.dx,GOAL)}/${GOAL}</b></span>`;
  const nd=Object.keys(S.done).length;
- let h=`<div class="unit"><div><small>Қисми 1</small><h3>Алифбои форсӣ</h3><p>${nd} аз ${LS.length} дарс</p></div><button class="ubtn" id="lPrac"${nd||S.hearts<MAXH?'':' disabled'}>Такрор</button></div><div class="nodes">`;
+ let h='';const ub=U=>{const end=(UNITS[UNITS.indexOf(U)+1]?.a??LS.length),dn=LS.slice(U.a,end).filter((_,j)=>S.done[U.a+j]).length;return `${U.a?'</div>':''}<div class="unit${U.a?' u2':''}"><div><small>Қисми ${U.n}</small><h3>${U.t}</h3><p>${dn} аз ${end-U.a} дарс</p></div><button class="ubtn lPrac"${nd||S.hearts<MAXH?'':' disabled'}>Такрор</button></div><div class="nodes">`};
  LS.forEach((L,i)=>{const x=Math.round(Math.sin(i*1.05)*78),st=S.done[i]?'done':i===cur?'cur':unlocked(i)?'open':'lock';
-  const g=L.L.length?L.L.slice(0,3).join(''):'★';
-  h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${i+1}: ${esc(L.t)}"><span class="g" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${i+1}. ${esc(L.t)}</span></div>`;
-  if(i===2||i===7)h+=`<div class="mas" style="--x:${-x}px">${pal()}<span class="say">${i===2?'Офарин! Пеш равед!':'Қариб тамом!'}</span></div>`});
+  const U=UNITS.find(u=>u.a===i);if(U)h+=ub(U);const g=L.g||(L.L.length?L.L.slice(0,3).join(''):'★');
+  h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${i+1}: ${esc(L.t)}"><span class="g${[...g].length>3?' sm':''}" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${i+1}. ${esc(L.t)}</span></div>`;
+  if([2,7,12,17].includes(i))h+=`<div class="mas" style="--x:${-x}px">${pal()}<span class="say">${{2:'Офарин! Пеш равед!',7:'Қариб тамом!',12:'Ҳоло калимаҳо!',17:'Шумо аллакай мехонед!'}[i]}</span></div>`});
  h+='</div>';box.innerHTML=h;
- $('#lPrac')?.addEventListener('click',()=>start(-1));
+ box.querySelectorAll('.lPrac').forEach(b=>b.addEventListener('click',()=>start(-1)));
  box.querySelectorAll('.nd button').forEach(b=>b.addEventListener('click',()=>start(+b.dataset.l)))};
 // ---------- exercises ----------
 const forms=l=>NJ.has(l)?[['Танҳо',l],['Охир','ـ'+l]]:[['Танҳо',l],['Оғоз',l+'ـ'],['Мобайн','ـ'+l+'ـ'],['Охир','ـ'+l]];
@@ -70,7 +117,14 @@ const mkLesson=i=>{const L=LS[i],K=known(i),Q=[],ex=[];
  const ws=shuf(L.w);
  ws.slice(0,2).forEach(w=>ex.push({k:'mc',p:'Ин калима чӣ хел хонда мешавад?',big:w[0],fa:1,ans:w[1],o:opts(w,K.W,x=>x[1]).map(x=>x[1])}));
  ws.slice(2,4).forEach(w=>ex.push({k:'mc',p:`«${w[1]}»-ро бо хати форсӣ ёбед`,ans:w[0],o:opts(w,K.W,x=>x[0]).map(x=>x[0]),ofa:1}));
+ if(L.rule)Q.push({k:'intro',rule:L.rule,t:L.t});
  ex.push({k:'match',pairs:pickN(L.w,4)});
+ if(L.u===2){
+  ws.slice(4,6).forEach(w=>ex.push({k:'type',w}));
+  pickN(L.sp,2).forEach(([a,b])=>{const w=L.w.find(x=>x[0]===a)||K.W.find(x=>x[0]===a);ex.push({k:'mc',p:`Кадомаш дуруст навишта шудааст${w?': «'+w[1]+'»':''}?`,ans:a,o:shuf([a,b]),ofa:1})});
+  if(L.dg)pickN(L.dg,3).forEach(d=>ex.push({k:'mc',p:'Ин рақам чанд аст?',big:d[0],fa:1,ans:d[1],o:opts(d,L.dg,x=>x[1]).map(x=>x[1])}));
+  pickN(L.s,Math.min(3,L.s.length)).forEach(s=>ex.push({k:'order',s,sent:1}));
+  return Q.concat(shuf(ex))}
  ws.filter(w=>[...w[0]].length<=6).slice(4,6).forEach(w=>ex.push({k:'build',w,ex:pickN(K.L.filter(l=>!w[0].includes(l)),3)}));
  if(L.s){ex.push({k:'match',pairs:pickN(L.w.filter(w=>!ex.some(e=>e.pairs?.includes(w))),4)});L.s.forEach(s=>ex.push({k:'order',s}))}
  return Q.concat(shuf(ex))};
@@ -93,6 +147,9 @@ const setBtn=(t,on=true)=>{const b=$('#lChk');b.textContent=t;b.disabled=!on};
 const prog=()=>{const done=R.q.slice(0,R.n).filter(q=>q.k!=='intro').length;lx().querySelector('.bar i').style.width=Math.min(100,100*done/Math.max(1,R.q.filter(q=>q.k!=='intro').length))+'%';lx().querySelector('.lx-top .hp b').textContent=R.prac?'∞':S.hearts};
 const show=()=>{const q=R.q[R.n],B=lx().querySelector('.lx-body'),F=lx().querySelector('.lx-foot');F.className='lx-foot';F.querySelector('.fb').innerHTML='';state='ask';answer=null;prog();
  B.classList.remove('in');void B.offsetWidth;B.classList.add('in');
+ if(q.k==='intro'&&q.rule){B.innerHTML=`<p class="lq">Қоидаи дарс</p><div class="rule">${pal()}<div><h4>${esc(q.t)}</h4><p>${esc(q.rule).replace(/([\u0600-\u06ff\u200c\u064b-\u065f]+(?: [\u0600-\u06ff\u200c]+)*)/g,'<span lang="fa" class="fa">$1</span>')}</p></div></div>`;setBtn('Идома');state='intro';return}
+ if(q.k==='type'){B.innerHTML=`<p class="lq">Бо кириллӣ нависед</p><div class="qbig fa" lang="fa">${esc(q.w[0])}</div><input class="tin" id="tIn" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Ҷавобро нависед…" aria-label="Ҷавоб">`;
+  const I=B.querySelector('#tIn');I.addEventListener('input',()=>{answer=I.value.trim()||null;setBtn('Санҷидан',!!answer)});setTimeout(()=>I.focus(),50);setBtn('Санҷидан',false);return}
  if(q.k==='intro'){const l=q.l,t=LT[l];B.innerHTML=`<p class="lq">Ҳарфи нав</p><div class="intro"><div class="ibig" lang="fa">${l}</div><div class="icyr">${esc(t[0])}</div>${t[1]?`<p class="small">${esc(t[1])}</p>`:''}<div class="forms">${forms(l).map(f=>`<div><span lang="fa">${f[1]}</span><small>${f[0]}</small></div>`).join('')}</div><div class="iex"><span lang="fa">${t[2]}</span><span>${esc(t[3])}</span></div></div>`;setBtn('Идома');state='intro';return}
  if(q.k==='mc'){B.innerHTML=`<p class="lq">${esc(q.p)}</p>${q.big?`<div class="qbig${q.fa?' fa':''}" lang="${q.fa?'fa':'tg'}">${esc(q.big)}</div>`:''}<div class="opts">${q.o.map((o,j)=>`<button class="opt${q.ofa?' fa':''}" data-j="${j}"${q.ofa?' lang="fa"':''}><kbd>${j+1}</kbd>${esc(o)}</button>`).join('')}</div>`;
   B.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>{if(state!=='ask')return;B.querySelectorAll('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');answer=q.o[+b.dataset.j];setBtn('Санҷидан')}));setBtn('Санҷидан',false);return}
@@ -103,19 +160,19 @@ const show=()=>{const q=R.q[R.n],B=lx().querySelector('.lx-body'),F=lx().querySe
    if(a.b.dataset.v===b.dataset.v){[a.b,b].forEach(x=>{x.classList.remove('sel');x.classList.add('ok');x.disabled=true});a=null;if(--left===0){state='matched';good(true)}}
    else{const o=a.b;[o,b].forEach(x=>{x.classList.add('bad');setTimeout(()=>x.classList.remove('bad','sel'),450)});a=null}}));setBtn('Санҷидан',false);return}
  if(q.k==='build'||q.k==='order'){const toks=q.k==='build'?shuf([...q.w[0]].concat(q.ex)):shuf(q.s[0].split(' ')),fa=q.k==='build';
-  B.innerHTML=`<p class="lq">${q.k==='build'?`«${esc(q.w[1])}»-ро аз ҳарфҳо созед`:'Мисраъро бо тартиби дуруст ҷамъ кунед'}</p>${q.k==='order'?`<p class="small" style="text-align:center">${esc(q.s[1])}</p>`:''}<div class="slot" dir="rtl" lang="fa"><span class="prev"></span><div class="chips"></div></div><div class="tiles" dir="rtl">${toks.map((t,j)=>`<button class="tile" lang="fa" data-j="${j}">${esc(t)}</button>`).join('')}</div>`;
+  B.innerHTML=`<p class="lq">${q.k==='build'?`«${esc(q.w[1])}»-ро аз ҳарфҳо созед`:(q.sent?'Ҷумларо бо тартиби дуруст ҷамъ кунед':'Мисраъро бо тартиби дуруст ҷамъ кунед')}</p>${q.k==='order'?`<p class="small" style="text-align:center">${esc(q.s[1])}</p>`:''}<div class="slot" dir="rtl" lang="fa"><span class="prev"></span><div class="chips"></div></div><div class="tiles" dir="rtl">${toks.map((t,j)=>`<button class="tile" lang="fa" data-j="${j}">${esc(t)}</button>`).join('')}</div>`;
   const pick=[],upd=()=>{B.querySelector('.chips').innerHTML=pick.map((j,n)=>`<button class="tile on" lang="fa" data-n="${n}">${esc(toks[j])}</button>`).join('');B.querySelector('.prev').textContent=fa?pick.map(j=>toks[j]).join(''):'';
    B.querySelectorAll('.tiles .tile').forEach(t=>t.classList.toggle('used',pick.includes(+t.dataset.j)));answer=pick.map(j=>toks[j]).join(fa?'':' ');setBtn('Санҷидан',pick.length>0)};
   B.querySelector('.tiles').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||state!=='ask'||pick.includes(+t.dataset.j))return;pick.push(+t.dataset.j);upd()});
   B.querySelector('.chips').addEventListener('click',e=>{const t=e.target.closest('.tile');if(!t||state!=='ask')return;pick.splice(+t.dataset.n,1);upd()});upd();setBtn('Санҷидан',false)}};
-const correct=q=>q.k==='mc'?q.ans:q.k==='build'?q.w[0]:q.s[0];
+const correct=q=>q.k==='mc'?q.ans:q.k==='build'?q.w[0]:q.k==='type'?q.w[1]:q.s[0];
 const good=ok=>{const q=R.q[R.n],F=lx().querySelector('.lx-foot');state='fb';F.classList.add(ok?'ok':'no');
  const cheers=['Офарин!','Аъло!','Хеле хуб!','Дуруст!','Баракалло!'];
  F.querySelector('.fb').innerHTML=ok?`<b>${ICON.check} ${cheers[Math.floor(Math.random()*cheers.length)]}</b>`:`<b>${ICON.x} Ҷавоби дуруст:</b><span${/[؀-ۿ]/.test(correct(q))?' lang="fa" class="fa"':''}>${esc(correct(q))}${q.k==='build'?' · '+esc(q.w[1]):''}</span>`;
  if(!ok){R.err++;if(!R.prac){S.hearts=Math.max(0,S.hearts-1);save()}if(!R.retry.has(R.n)){R.retry.add(R.n);R.q.push(q)}prog();lx().querySelector('.lx-top .hp').classList.remove('hit');void lx().offsetWidth;lx().querySelector('.lx-top .hp').classList.add('hit')}
  setBtn('Идома')};
 const onBtn=()=>{if(!R)return;const q=R.q[R.n];
- if(state==='ask'){if(answer==null)return;const ok=answer===correct(q);
+ if(state==='ask'){if(answer==null)return;const ok=q.k==='type'?nz(answer)===nz(correct(q)):answer===correct(q);if(q.k==='type')lx().querySelector('#tIn').disabled=true,lx().querySelector('#tIn').classList.add(ok?'ok':'bad');
   lx().querySelectorAll('.opt.sel').forEach(b=>b.classList.add(ok?'ok':'bad'));if(!ok)lx().querySelectorAll('.opt').forEach(b=>{if(q.o&&q.o[+b.dataset.j]===q.ans)b.classList.add('ok')});
   lx().querySelector('.slot')?.classList.add(ok?'ok':'bad');good(ok);return}
  if(!R.prac&&S.hearts<=0){return fail()}
