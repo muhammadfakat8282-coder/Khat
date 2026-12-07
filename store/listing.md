@@ -6,7 +6,7 @@ Add a translation for each language under "Manage translations".
 - **App name (max 30):** `Хат: кириллӣ ба форсӣ`
 - **Category:** Education
 - **Contains ads:** No
-- **Privacy policy URL:** https://muhammadfakat8282-coder.github.io/Khat/privacy.html
+- **Privacy policy URL:** https://khattj.com/privacy.html
 - **Package ID:** `io.github.muhammadfakat8282coder.khat`
 
 ---

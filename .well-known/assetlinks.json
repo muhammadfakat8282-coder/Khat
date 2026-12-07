@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.muhammadfakat8282coder.khat",
+        "sha256_cert_fingerprints": ["E7:8E:C5:17:31:95:1A:22:76:C5:65:F6:B5:F3:71:35:92:62:85:B4:D5:45:FD:36:79:71:96:70:F7:4B:5A:63"]
+      }
+    }]
