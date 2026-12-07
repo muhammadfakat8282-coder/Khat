@@ -546,6 +546,8 @@ button.st:hover{background:var(--card)}
 .nqc small{font-weight:800;color:var(--soft);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
 .nqc span{font:700 26px/1.6 Amiri,serif;color:var(--red)}
 .nqc .nqf span{font:400 26px/2.1 KhatNastaliq,Amiri,serif}
+.lmb .lbtn.apkdl{display:flex;align-items:center;justify-content:center;text-decoration:none;text-transform:none;font-size:18px;margin:6px 0 2px}
+.lmb .lbtn.ghost{box-shadow:none;margin-top:-4px}
 </style>
 </head>
 <body>
@@ -642,7 +644,7 @@ button.st:hover{background:var(--card)}
 </main>
 
 <footer class="band" style="padding-block:22px">
-<div class="wrap"><span>Хат: табдилдиҳандаи кириллӣ ба форсӣ</span><span>Натиҷа тахминист; барои ҳуҷҷатҳои расмӣ санҷед. · <a href="privacy.html" style="color:inherit">Сиёсати махфият</a></span></div>
+<div class="wrap"><span>Хат: табдилдиҳандаи кириллӣ ба форсӣ</span><span>Натиҷа тахминист; барои ҳуҷҷатҳои расмӣ санҷед. · <a href="privacy.html" style="color:inherit">Сиёсати махфият</a><span id="apkF" hidden> · <a href="#" style="color:inherit">Барнома барои Android</a></span></span></div>
 </footer>
 <nav class="bnav" aria-label="Менюи асосӣ">
 <a href="#home" data-v="home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Хона</a>
@@ -822,12 +824,18 @@ const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.sta
 const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 let BIP=null;
 const instOK=()=>!STANDALONE&&!/claude|anthropic/.test(location.hostname)&&(()=>{try{return +localStorage.getItem('khat-inst-x')<Date.now()}catch(e){return true}})();
-const instShow=()=>{$('#inst').hidden=!(instOK()&&(BIP||IOS||/Android/.test(navigator.userAgent)))};
+const ANDROID=/Android/i.test(navigator.userAgent),APK='https://github.com/muhammadfakat8282-coder/Khat/releases/latest/download/khat.apk';
+const instShow=()=>{$('#inst').hidden=!(instOK()&&(BIP||IOS||ANDROID))};
+if(ANDROID&&!STANDALONE){$('#inst b').textContent='Барномаи «Хат» барои Android';$('#inst span').textContent='Боргирӣ кунед ва аз экрани асосӣ кушоед, ҳатто бе интернет.';$('#instB').textContent='Боргирӣ'}
+const apkModal=()=>instModal(`<h3 style="margin:4px 0">Барнома барои Android</h3><a class="lbtn apkdl" href="${APK}" rel="noopener">⬇ Боргирии khat.apk</a><ol class="steps"><li><i>1</i><span>Тугмаи болоро пахш кунед ва интизор шавед, то файл боргирӣ шавад.</span></li><li><i>2</i><span>Файли <b>khat.apk</b>-ро аз огоҳиҳо ё папкаи <b>Download</b> кушоед.</span></li><li><i>3</i><span>Агар телефон пурсад, дар <b>Танзимот</b> ба браузер иҷозати насб аз манбаъҳои номаълум диҳед.</span></li><li><i>4</i><span><b>Насб</b> (Install)-ро пахш кунед. Агар Play Protect огоҳӣ диҳад, «Ба ҳар ҳол насб кунед»-ро интихоб кунед.</span></li></ol>${BIP?'<button class="lbtn ghost" data-pwa>Ё бе боргирӣ аз браузер насб кунед</button>':''}`);
+document.addEventListener('click',async e=>{if(!e.target.closest('[data-pwa]'))return;e.target.closest('.lmod')?.remove();if(BIP){BIP.prompt();await BIP.userChoice.catch(()=>null);BIP=null}});
+if(!STANDALONE&&!/claude|anthropic/.test(location.hostname)){$('#apkF').hidden=false;$('#apkF a').addEventListener('click',e=>{e.preventDefault();apkModal()})}
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;instShow()});
 addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast('Барнома насб шуд')});
 const instModal=html=>{const m=document.createElement('div');m.className='lmod';m.innerHTML=`<div class="lmb" role="dialog" aria-modal="true"><img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:18px">${html}<button class="lbtn" data-x>Фаҳмо</button></div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()})};
 const SHARE='<svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4M6 11H5v9.5h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',PLUS='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
 $('#instB').addEventListener('click',async()=>{
+ if(ANDROID){apkModal();return}
  if(BIP){BIP.prompt();const r=await BIP.userChoice.catch(()=>null);if(r?.outcome==='accepted')$('#inst').hidden=true;BIP=null;return}
  if(IOS){instModal(`<h3 style="margin:4px 0">Насб дар iPhone ва iPad</h3><p class="small" style="margin:0">Сайтро дар <b>Safari</b> кушоед ва:</p><ol class="steps"><li><i>•••</i><span>Тугмаи <b>•••</b>-ро дар поён пахш кунед (агар бошад)</span></li><li><i>${SHARE}</i><span><b>Share</b> (Мубодила)-ро интихоб кунед</span></li><li><i>${PLUS}</i><span><b>Add to Home Screen</b>-ро ёбед ва пахш кунед</span></li><li><i>✓</i><span>Дар боло <b>Add</b>-ро пахш кунед</span></li></ol>`);return}
  instModal(`<h3 style="margin:4px 0">Насб кардан</h3><ol class="steps"><li><i>⋮</i><span>Менюи браузерро (⋮) дар боло кушоед</span></li><li><i>${PLUS}</i><span><b>Install app</b> ё <b>Add to Home screen</b>-ро интихоб кунед</span></li></ol><p class="small" style="margin:0">Беҳтар аст дар <b>Chrome</b> кушоед.</p>`)});
