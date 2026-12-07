@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.muhammadfakat8282coder.khat",
-        "sha256_cert_fingerprints": ["E7:8E:C5:17:31:95:1A:22:76:C5:65:F6:B5:F3:71:35:92:62:85:B4:D5:45:FD:36:79:71:96:70:F7:4B:5A:63"]
+        "sha256_cert_fingerprints": ["B8:07:4E:4D:4E:64:28:0D:D6:D3:CC:55:97:5D:23:68:55:A7:B4:82:6D:72:19:B7:52:A1:9D:B0:BB:8E:B9:D4"]
       }
     }]
