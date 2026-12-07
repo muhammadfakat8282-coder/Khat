@@ -109,6 +109,16 @@ nav.tabs a.tab[aria-current=page]{background:#fff;color:var(--red2)}
 #favs .fa{padding-top:30px}
 .fsrc{display:block;height:30px;font-size:14px;font-weight:700;color:var(--red);text-decoration:none}
 :root[data-theme=dark] .fsrc{color:#ff8a80}
+.inst{display:flex;align-items:center;gap:14px;margin-bottom:28px;padding:14px 16px;border-radius:20px;background:linear-gradient(var(--card),var(--card)) padding-box,linear-gradient(135deg,var(--gold),var(--red)) border-box;border:2px solid transparent;position:relative}
+.inst img{border-radius:14px;flex:none;box-shadow:0 6px 16px -8px rgb(90 0 10/.6)}
+.inst div{flex:1;display:flex;flex-direction:column;gap:2px}.inst b{font-size:17px}.inst span{font-size:14px;color:var(--soft)}
+.inst .pri{flex:none}
+.instX{position:absolute;top:4px;right:6px;min-height:0;width:30px;height:30px;padding:0;border:0;background:none;color:var(--soft);font-size:22px;line-height:1}
+@media(max-width:560px){.inst{flex-wrap:wrap}.inst div{flex:1 1 60%;padding-right:20px}.inst .pri{width:100%}}
+.steps{list-style:none;margin:6px 0 4px;padding:0;display:flex;flex-direction:column;gap:12px;text-align:left;width:100%}
+.steps li{display:flex;align-items:center;gap:12px;font-size:16px}
+.steps i{flex:none;width:40px;height:40px;border-radius:12px;background:var(--card);border:1.5px solid var(--line);display:grid;place-items:center;font-style:normal;font-weight:800;color:#2f7cf6}
+.steps svg{width:22px;height:22px}
 .bnav{display:none}
 /* ---- learn ---- */
 .lwrap{max-width:640px;margin:0 auto}
@@ -327,6 +337,7 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 
 <main id="vHome" hidden>
 <section class="band">
+<div class="wrap"><div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="56" height="56"><div><b>«Хат»-ро ҳамчун барнома насб кунед</b><span>Аз экрани асосии телефон кушоед, ҳатто бе интернет.</span></div><button class="pri" id="instB">Насб кардан</button><button class="instX" id="instX" aria-label="Пӯшидан">×</button></div></div>
 <div class="wrap hgrid">
 <div class="day" id="hDay"><div class="lbl"><span>Шеъри рӯз</span></div><p class="small">Бор мешавад…</p></div>
 <div class="qc"><label for="qsrc">Табдили зуд <a href="#tool" id="qGo">Пурра →</a></label><textarea id="qsrc" spellcheck="false" placeholder="Бо кириллӣ нависед…"></textarea><p class="out" id="qout" lang="fa" aria-live="polite"></p></div>
@@ -579,6 +590,23 @@ const openAt=(k,c,i)=>{PEND={k,c,i};if(location.hash==='#'+HASH[k])openLib(k);el
 const qs=$('#qsrc'),qr=()=>{$('#qout').innerHTML=translit(qs.value,true)};
 qs.value='Бӯи ҷӯи Мӯлиён ояд ҳаме';qs.addEventListener('input',qr);qr();
 $('#qGo').addEventListener('click',()=>{if(qs.value.trim()){src.value=qs.value;render()}});
+
+// install as an app
+const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
+const IOS=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let BIP=null;
+const instOK=()=>!STANDALONE&&!/claude|anthropic/.test(location.hostname)&&(()=>{try{return +localStorage.getItem('khat-inst-x')<Date.now()}catch(e){return true}})();
+const instShow=()=>{$('#inst').hidden=!(instOK()&&(BIP||IOS||/Android/.test(navigator.userAgent)))};
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();BIP=e;instShow()});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast('Барнома насб шуд')});
+const instModal=html=>{const m=document.createElement('div');m.className='lmod';m.innerHTML=`<div class="lmb" role="dialog" aria-modal="true"><img src="icons/icon-192.png" alt="" width="72" height="72" style="border-radius:18px">${html}<button class="lbtn" data-x>Фаҳмо</button></div>`;document.body.appendChild(m);m.addEventListener('click',e=>{if(e.target===m||e.target.closest('[data-x]'))m.remove()})};
+const SHARE='<svg viewBox="0 0 24 24"><path d="M12 15V3.5M8 7l4-4 4 4M6 11H5v9.5h14V11h-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>',PLUS='<svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 8v8M8 12h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+$('#instB').addEventListener('click',async()=>{
+ if(BIP){BIP.prompt();const r=await BIP.userChoice.catch(()=>null);if(r?.outcome==='accepted')$('#inst').hidden=true;BIP=null;return}
+ if(IOS){instModal(`<h3 style="margin:4px 0">Насб дар iPhone ва iPad</h3><p class="small" style="margin:0">Сайтро дар <b>Safari</b> кушоед ва:</p><ol class="steps"><li><i>•••</i><span>Тугмаи <b>•••</b>-ро дар поён пахш кунед (агар бошад)</span></li><li><i>${SHARE}</i><span><b>Share</b> (Мубодила)-ро интихоб кунед</span></li><li><i>${PLUS}</i><span><b>Add to Home Screen</b>-ро ёбед ва пахш кунед</span></li><li><i>✓</i><span>Дар боло <b>Add</b>-ро пахш кунед</span></li></ol>`);return}
+ instModal(`<h3 style="margin:4px 0">Насб кардан</h3><ol class="steps"><li><i>⋮</i><span>Менюи браузерро (⋮) дар боло кушоед</span></li><li><i>${PLUS}</i><span><b>Install app</b> ё <b>Add to Home screen</b>-ро интихоб кунед</span></li></ol><p class="small" style="margin:0">Беҳтар аст дар <b>Chrome</b> кушоед.</p>`)});
+$('#instX').addEventListener('click',()=>{$('#inst').hidden=true;try{localStorage.setItem('khat-inst-x',Date.now()+14*864e5)}catch(e){}});
+instShow();
 let homeDone=false;
 const drawHome=async()=>{if(homeDone)return;homeDone=true;const dn=dayNo(),k=PO[dn%PO.length][0];
  try{const P=await pick(k,dn);const H=$('#hDay');H.innerHTML=dayHTML(k,P,'Шеъри рӯз · '+NM[k]);H.querySelector('.dGo').addEventListener('click',()=>openAt(k,P.c,P.i))}catch(e){homeDone=false;$('#hDay').innerHTML='<p class="small">Бор нашуд.</p>'}};
