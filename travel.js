@@ -180,12 +180,12 @@ addEventListener('hashchange',()=>{if($('#tv'))close()});
 addEventListener('keydown',e=>{if(!$('#tv'))return;if(e.key==='Escape'){if(X)map();else close()}else X?.key?.(e)});
 const shell=()=>{let el=$('#tv');if(!el){el=document.createElement('div');el.id='tv';el.className='lx tv';el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label','Сафар бо Роҳи Абрешим');document.body.appendChild(el);document.documentElement.classList.add('lx-on')}return el};
 
-const map=(sel)=>{X=null;const g=G(),el=shell(),n=C.filter(c=>T().done[c.id]).length;
+const map=(sel,fresh)=>{X=null;const g=G(),el=shell(),n=C.filter(c=>T().done[c.id]).length;
  const pick=sel||C.find(c=>status(c)==='open')?.id||C.filter(c=>status(c)==='done').pop()?.id||'pk';
  el.innerHTML=`<div class="lx-top"><button class="lx-x" aria-label="Пӯшидан">${g.ICON.x}</button><div class="gtop"><b class="tvh">Роҳи Абрешим</b><button class="tvpass" type="button">📘 Роҳнома <b>${n}/${C.length}</b></button></div></div><div class="gbody tvbody"><div class="tvmapw">${mapSVG()}</div><div class="tvinfo" aria-live="polite"></div></div>`;
  el.querySelector('.lx-x').addEventListener('click',close);el.querySelector('.tvpass').addEventListener('click',()=>{g.sfx('tap');pass()});
  const info=id=>{const c=C.find(x=>x.id===id),s=status(c);el.querySelectorAll('.tvc').forEach(x=>x.classList.toggle('sel',x.dataset.c===id));
-  el.querySelector('.tvinfo').innerHTML=`<div class="tvcard" style="--c:${c.col}"><div class="tvct"><span class="tvsym">${c.sym}</span><div><h3>${c.n} <span lang="fa">${c.fa}</span></h3><p>${c.d}</p></div></div>
+  el.querySelector('.tvinfo').innerHTML=`<div class="tvcard" style="--c:${c.col}"><div class="tvct"><span class="tvsym">${c.sym}</span><div><h3>${c.n} <span lang="fa">${c.fa}</span></h3><p>${c.d}</p></div></div>${fresh&&id===sel&&s==='open'?`<p class="tvnew">🐫 Корвон ба ${c.n} омода аст!</p>`:''}
    ${s==='soon'?'<p class="tvst">Ба зудӣ…</p>':s==='lock'?`<p class="tvst">🔒 ${c.id==='pk'||T().done[C[C.indexOf(c)-1].id]?`Дарси ${lessonN(c)}-ро тамом кунед`:`Аввал ${C[C.indexOf(c)-1].n}-ро тамом кунед`}</p>`:
    `<button class="lbtn" data-go="${c.id}">${s==='done'?'Боз сафар':'Ба сафар!'}</button>${s==='done'?`<button class="lbtn ghost" data-pc="${c.id}">Корти шаҳр</button>`:''}`}</div>`;
   el.querySelector('[data-go]')?.addEventListener('click',()=>{g.sfx('tap');play(c)});el.querySelector('[data-pc]')?.addEventListener('click',()=>{g.sfx('tap');postcard(c)})};
@@ -198,7 +198,8 @@ const who=w=>w==='pal'?`<span class="tvav pal-av">${G().pal()}</span><b>Пала
 const play=c=>{const g=G(),el=shell(),Q=c.steps;let n=0,err=0,st='',sel=null;
  el.innerHTML=`<div class="lx-top"><button class="lx-x" aria-label="Ба харита">${g.ICON.x}</button><div class="bar"><i></i></div></div><div class="tvscene">${scene(c)}<span class="tvname">${c.n}</span></div><div class="lx-body tvb"></div><div class="lx-foot"><div class="fb"></div><button class="lbtn" id="tvBtn">Идома</button></div>`;
  const B=el.querySelector('.tvb'),F=el.querySelector('.lx-foot'),btn=el.querySelector('#tvBtn');
- el.querySelector('.lx-x').addEventListener('click',()=>{if(n>0&&n<Q.length&&!confirm('Ба харита баргардед? Ин сафар аз нав оғоз мешавад.'))return;map(c.id)});
+ const nxt=()=>C[C.indexOf(c)+1]?.id||c.id;
+ el.querySelector('.lx-x').addEventListener('click',()=>{if(n>0&&n<Q.length&&!confirm('Ба харита баргардед? Ин сафар аз нав оғоз мешавад.'))return;n>=Q.length?map(nxt(),1):map(c.id)});
  const show=()=>{const s=Q[n];F.className='lx-foot';F.querySelector('.fb').innerHTML='';el.querySelector('.bar i').style.width=(100*n/Q.length)+'%';B.classList.remove('in');void B.offsetWidth;B.classList.add('in');st='go';btn.textContent='Идома';btn.disabled=false;
   if(s.k==='say'){B.innerHTML=`<div class="tvsay${s.w==='pal'?' me':''}"><div class="tvwho">${who(s.w)}</div><p class="tvbub">${words(s.t)}</p></div>${/\{/.test(s.t)?'<p class="small tvhint">Ба калимаи форсӣ пахш кунед, то хониши онро бинед.</p>':''}`;
    B.querySelectorAll('.tvw').forEach(b=>b.addEventListener('click',()=>{b.classList.toggle('on');g.sfx('tap')}))}
@@ -223,9 +224,9 @@ const play=c=>{const g=G(),el=shell(),Q=c.steps;let n=0,err=0,st='',sel=null;
 
 const postcard=(c,fromEnd)=>{const g=G(),k=c.card,m=document.createElement('div');m.className='lmod';
  m.innerHTML=`<div class="lmb wide tvpc" role="dialog" aria-modal="true" aria-label="Корти ${c.n}"><button class="px" data-a="x" aria-label="Пӯшидан">${g.ICON.x}</button><div class="pcard" style="--c:${c.col}">${scene(c)}<div class="pcin"><small>Салом аз ${c.n}!</small><p class="pfa" lang="fa">${k.fa[0]}<br>${k.fa[1]}</p><p class="ptj">${k.tj[0]}<br>${k.tj[1]}</p><span class="ppoet">— ${k.poet}</span>${stamp(c)}</div></div>
-  <div class="gbtns"><button class="lbtn" data-a="share">Фиристодан</button><button class="lbtn ghost" data-a="x">${fromEnd?'Ба харита':'Пӯшидан'}</button></div></div>`;
+  <div class="gbtns"><button class="lbtn" data-a="share">Фиристодан</button><button class="lbtn ghost" data-a="x">${fromEnd?(C[C.indexOf(c)+1]?`Ба сӯи ${C[C.indexOf(c)+1].n} →`:'Ба харита'):'Пӯшидан'}</button></div></div>`;
  document.body.appendChild(m);
- m.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(e.target===m||a?.dataset.a==='x'){m.remove();if(fromEnd)map(c.id);return}
+ m.addEventListener('click',async e=>{const a=e.target.closest('[data-a]');if(e.target===m||a?.dataset.a==='x'){m.remove();if(fromEnd)map(C[C.indexOf(c)+1]?.id||c.id,1);return}
   if(a?.dataset.a==='share'){const txt=`${k.fa[0]}\n${k.fa[1]}\n\n${k.tj[0]}\n${k.tj[1]}\n— ${k.poet}\n\nСалом аз ${c.n}! · «Хат»`,url=location.origin+location.pathname+'#omuzish';
    try{if(navigator.share){await navigator.share({title:'Салом аз '+c.n,text:txt,url});return}await navigator.clipboard.writeText(txt+'\n'+url);g.toast('<span class="gb">📋</span><span><small>Корт</small><b>Нусха бардошта шуд</b></span>')}catch(err){}}})};
 
