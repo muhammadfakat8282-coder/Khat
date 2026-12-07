@@ -1,5 +1,5 @@
 // Offline support for «Хат». Bump VER when the app shell changes.
-const VER='khat-v5',SHELL=['./','index.html','learn.js','games.js','travel.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const VER='khat-v6',SHELL=['./','index.html','learn.js','games.js','travel.js','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(VER).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!=='khat-data').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 const put=(name,req,res)=>{if(res&&(res.ok||res.type==='opaque')){const c=res.clone();caches.open(name).then(x=>x.put(req,c))}return res};
