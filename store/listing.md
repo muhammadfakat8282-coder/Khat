@@ -26,11 +26,12 @@ CLASSIC POETRY IN TWO SCRIPTS
 Read Rudaki, Ferdowsi's Shahnameh, Khayyam, Rumi, Saadi and Hafez with Cyrillic and Persian side by side. Search inside each book, get a poem of the day, open a Hafez fal, save your favourite verses and copy any couplet.
 
 LEARN THE SCRIPT
-28 short, game-like lessons take you from the first letters to reading real poetry:
+32 short, game-like lessons, one for each letter of the alphabet:
 • Unit 1: the alphabet, all four letter shapes
 • Unit 2: everyday words, suffixes, the ezafe, short sentences and proverbs
-• Unit 3: famous couplets by six great poets
-Earn points, keep a daily streak and practise with a friendly snow leopard.
+• Unit 3: reading today's Persian: signs, menus, messages, news, the Nastaliq script
+• Bonus unit: famous couplets by six great poets
+Earn points and coins, keep a daily streak, complete daily quests, collect badges, play two mini-games and travel the Silk Road from Panjakent to Shiraz with a friendly snow leopard.
 
 WORKS OFFLINE
 After the first launch, the converter, lessons and the books you've opened work without the internet.
@@ -55,11 +56,12 @@ No account, no ads, no tracking. Your text never leaves your phone.
 Рӯдакӣ, «Шоҳнома»-и Фирдавсӣ, Хайём, Мавлоно, Саъдӣ ва Ҳофизро бо кириллӣ ва хати форсӣ паҳлӯи ҳам хонед. Ҷустуҷӯ, шеъри рӯз, фоли Ҳофиз, писандидаҳо ва нусха гирифтани ҳар байт.
 
 ОМӮЗИШИ ХАТ
-28 дарси кӯтоҳ ва бозимонанд:
+32 дарси кӯтоҳ ва бозимонанд, ба шумораи ҳарфҳои алифбо:
 • Қисми 1: алифбо ва чор шакли ҳар ҳарф
 • Қисми 2: калимаҳо, пасвандҳо, изофа, ҷумлаҳо ва зарбулмасалҳо
-• Қисми 3: байтҳои машҳури шаш шоири бузург
-Хол ҷамъ кунед, ҳар рӯз машқ кунед ва бо паланги барфӣ ёд гиред.
+• Қисми 3: хондани матни имрӯза: лавҳаҳо, меню, паёмҳо, хабарҳо, хати настаълиқ
+• Қисми иловагӣ: байтҳои машҳури шаш шоири бузург
+Хол ва тилло ҷамъ кунед, вазифаҳои рӯзро иҷро кунед, нишон гиред, ду бозӣ кунед ва бо паланги барфӣ аз Панҷакент то Шероз дар Роҳи Абрешим сафар кунед.
 
 БЕ ИНТЕРНЕТ
 Пас аз кушодани аввал табдил, дарсҳо ва китобҳое, ки кушодаед, бе интернет кор мекунанд.
@@ -84,11 +86,12 @@ No account, no ads, no tracking. Your text never leaves your phone.
 Рудаки, «Шахнаме» Фирдоуси, Хайям, Руми, Саади и Хафиз: кириллица и персидское письмо рядом. Поиск, стих дня, гадание по Хафизу, избранное и копирование любого бейта.
 
 УЧИМ ПИСЬМО
-28 коротких уроков в игровой форме:
+32 коротких урока в игровой форме, по числу букв алфавита:
 • Часть 1: алфавит и четыре формы каждой буквы
 • Часть 2: слова, суффиксы, изафет, фразы и пословицы
-• Часть 3: знаменитые бейты шести великих поэтов
-Очки, ежедневная серия и снежный барс, который вас подбадривает.
+• Часть 3: современные тексты: вывески, меню, сообщения, новости, почерк насталик
+• Бонус: знаменитые бейты шести великих поэтов
+Очки и монеты, ежедневная серия, задания дня, значки, две мини-игры и путешествие по Шёлковому пути от Пенджикента до Шираза со снежным барсом.
 
 РАБОТАЕТ БЕЗ ИНТЕРНЕТА
 После первого запуска конвертер, уроки и открытые книги доступны офлайн.
@@ -113,7 +116,7 @@ No account, no ads, no tracking. Your text never leaves your phone.
 رودکی، شاهنامهٔ فردوسی، خیام، مولانا، سعدی و حافظ با سیریلیک و فارسی کنار هم. جست‌وجو، شعر روز، فال حافظ، برگزیده‌ها و کپی هر بیت.
 
 آموزش خط
-۲۸ درس کوتاه و بازی‌گونه، از الفبا تا خواندن شعر.
+۳۲ درس کوتاه و بازی‌گونه، به شمار حرف‌های الفبا: از الفبا تا خواندن تابلو، پیام، خبر و خط نستعلیق، به‌اضافهٔ بخش شعر. با بازی‌ها، مأموریت‌های روزانه و سفر در جادهٔ ابریشم.
 
 بدون اینترنت و بدون ردیابی
 پس از نخستین اجرا بدون اینترنت کار می‌کند. بدون حساب کاربری، بدون تبلیغ.

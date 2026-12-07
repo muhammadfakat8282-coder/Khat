@@ -175,6 +175,7 @@ nav.tabs a.tab[aria-current=page]{background:#fff;color:var(--red2)}
 .mas{display:flex;align-items:center;gap:8px;transform:translateX(var(--x));margin:6px 0}
 .mas .pal{width:80px;height:80px}
 .say{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:6px 12px;font-weight:700;font-size:14px}
+.mas{transform:translateX(clamp(-12vw,var(--x),12vw))}.say{max-width:min(210px,calc(100vw - 190px))}
 @keyframes pulse{50%{outline-color:color-mix(in srgb,var(--red) 6%,transparent)}}
 @keyframes bob{50%{transform:translateY(-4px)}}
 html.lx-on{overflow:hidden}
@@ -832,8 +833,12 @@ $('#instB').addEventListener('click',async()=>{
 $('#instX').addEventListener('click',()=>{$('#inst').hidden=true;try{localStorage.setItem('khat-inst-x',Date.now()+14*864e5)}catch(e){}});
 instShow();
 let homeDone=false;
-const drawHome=async()=>{if(homeDone)return;homeDone=true;const dn=dayNo(),k=PO[dn%PO.length][0];
- try{const P=await pick(k,dn);const H=$('#hDay');H.innerHTML=dayHTML(k,P,'Шеъри рӯз · '+NM[k]);H.querySelector('.dGo').addEventListener('click',()=>openAt(k,P.c,P.i))}catch(e){homeDone=false;$('#hDay').innerHTML='<p class="small">Бор нашуд.</p>'}};
+const drawHome=async()=>{if(homeDone)return;homeDone=true;const dn=dayNo();
+ // today's poet first; offline, fall back to any poet whose chapter is already saved on the device
+ for(let j=0;j<PO.length;j++){const k=PO[(dn+j)%PO.length][0];
+  try{const P=await pick(k,dn);const H=$('#hDay');H.innerHTML=dayHTML(k,P,'Шеъри рӯз · '+NM[k]);H.querySelector('.dGo').addEventListener('click',()=>openAt(k,P.c,P.i));return}catch(e){}}
+ homeDone=false;$('#hDay').innerHTML=`<div class="lbl"><span>Шеъри рӯз</span></div><p class="small">${navigator.onLine?'Бор нашуд. Саҳифаро аз нав кушоед.':'Шумо бе интернет ҳастед. Шеъри рӯз ҳангоми пайвастшавӣ пайдо мешавад.'}</p>`};
+addEventListener('online',()=>{if(!homeDone&&!$('#vHome').hidden)drawHome()});
 // favourites
 const saveFav=()=>{try{localStorage.setItem('khat-fav',JSON.stringify(FAV))}catch(e){}};
 const drawFav=()=>{$('#favs').innerHTML=FAV.length?FAV.map((f,n)=>`<li class="cp"><span class="no">${n+1}</span><div class="tj"><a class="fsrc" href="#${HASH[f.k]}" data-n="${n}">${NM[f.k]} · ${esc(f.t)}, ${f.i+1}</a>${f.l.map(l=>`<p>${esc(l[0])}</p>`).join('')}</div><div class="fa" lang="fa" dir="rtl">${f.l.map(l=>`<p>${esc(l[1])}</p>`).join('')}</div><div class="acts">${favBtn(f.id)}<button class="cpy" data-n="${n}" aria-label="Нусха гирифтан">${cpyIcon}</button></div></li>`).join(''):'<li class="empty">Ҳоло чизе нест. Дар паҳлӯи ҳар шеър тугмаи ♥-ро пахш кунед, то он дар ин ҷо нигоҳ дошта шавад.</li>'};
