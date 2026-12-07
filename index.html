@@ -6,6 +6,7 @@
 <title>Хат: кириллӣ ба форсӣ</title>
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#8e0d15">
+<script>try{var t=localStorage.getItem("khat-theme");if(t==="light"||t==="dark")document.documentElement.dataset.theme=t}catch(e){}</script>
 <link rel="icon" type="image/png" sizes="192x192" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -548,10 +549,13 @@ button.st:hover{background:var(--card)}
 .nqc .nqf span{font:400 26px/2.1 KhatNastaliq,Amiri,serif}
 .lmb .lbtn.apkdl{display:flex;align-items:center;justify-content:center;text-decoration:none;text-transform:none;font-size:18px;margin:6px 0 2px}
 .lmb .lbtn.ghost{box-shadow:none;margin-top:-4px}
+nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
+.thm{flex:none;width:40px;height:40px;margin:0 max(2vw,10px) 0 4px;border-radius:999px;border:0;background:#ffffff1f;color:#fff;display:grid;place-items:center;cursor:pointer}
+.thm:hover{background:#ffffff33}.thm svg{width:22px;height:22px}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#tool" id="tTool">Табдил</a><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div></nav>
+<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#tool" id="tTool">Табдил</a><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div><button class="thm" id="thm" type="button"></button></nav>
 <header class="band head">
 <div class="wrap">
 <div>
@@ -734,7 +738,10 @@ $('#abc').innerHTML=ABC.map(a=>`<div><b>${a[0]}</b><span>${a[1]}</span>${a[2]?`<
 $('#ex').innerHTML=EX.map((e,i)=>`<button data-i="${i}">${e[0]}</button>`).join('');
 const st={t:''};
 const render=()=>{st.t=src.value;out.innerHTML=translit(src.value,true);const n=(src.value.match(RE)||[]).length;$('#cnt').textContent=n+' калима';try{localStorage.setItem('khat',src.value)}catch(e){}};
+const THM={auto:['Ранг: худкор (мисли телефон)','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"/><path d="M12 3a9 9 0 0 1 0 18z" fill="currentColor"/></svg>'],light:['Ранг: равшан','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>'],dark:['Ранг: торик','<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/></svg>']};
+const thmSet=(m,say)=>{const r=document.documentElement;if(m==='auto')delete r.dataset.theme;else r.dataset.theme=m;try{m==='auto'?localStorage.removeItem('khat-theme'):localStorage.setItem('khat-theme',m)}catch(e){}const b=$('#thm');b.innerHTML=THM[m][1];b.title=b.ariaLabel=THM[m][0];if(say)toast(THM[m][0])};
 const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)};
+thmSet(document.documentElement.dataset.theme||'auto');$('#thm').addEventListener('click',()=>{const o=['auto','light','dark'],c=document.documentElement.dataset.theme||'auto';thmSet(o[(o.indexOf(c)+1)%3],1)});
 src.addEventListener('input',render);
 $('#ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;src.value=EX[b.dataset.i][1];render()});
 $('#clr').addEventListener('click',()=>{src.value='';render();src.focus()});
