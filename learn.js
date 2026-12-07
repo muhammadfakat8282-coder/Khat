@@ -99,7 +99,46 @@ const U3=[
 const NB=' ',tk=t=>t.replace(/_/g,NB);
 U3.forEach(L=>{L.u=3;L.c=L.c.map(c=>c.map(tk));LS.push(L)});
 const U3C=()=>U3.flatMap(L=>L.c);
-const UNITS=[{n:1,a:0,t:'Алифбои форсӣ'},{n:2,a:10,t:'Калимаҳо ва ҷумлаҳо'},{n:3,a:20,t:'Хондани шеър'}];
+// ---- Қисми 3 (нав): reading today's Persian. Stored after the poetry unit so saved progress keeps its indexes ----
+const U4=[
+ {t:'Лавҳаҳои шаҳр',g:'ورود',rule:'Дар лавҳаҳо калимаҳо кӯтоҳ ва бе ҳаракатанд. Аввал ҳарфҳои ҳамсадоро бихонед, баъд калимаи шиносро ёбед: خروج → хуруҷ.',
+  w:[['ورود','вуруд'],['خروج','хуруҷ'],['باز','боз'],['بسته','баста'],['خیابان','хиёбон'],['داروخانه','дорухона'],['ایستگاه','истгоҳ'],['بانک','бонк'],['نانوایی','нонвойӣ']],
+  s:[['ورود ممنوع','Вуруд мамнӯъ'],['داروخانه باز است','Дорухона боз аст'],['نانوایی بسته است','Нонвойӣ баста аст']],
+  sp:[['خیابان','خیابون'],['بسته','بسطه'],['ایستگاه','ایستگا']]},
+ {t:'Бозор ва хӯрок',g:'کباب',rule:'Дар менюҳо ва нархномаҳо рақамҳои форсӣ меоянд: ۱۵۰ = 150. Рақамҳо, ҳатто дар матни форсӣ, аз чап ба рост хонда мешаванд.',
+  w:[['غذا','ғизо'],['کباب','кабоб'],['برنج','биринҷ'],['گوشت','гӯшт'],['مرغ','мурғ'],['سبزی','сабзӣ'],['قیمت','қимат'],['پول','пул'],['ماست','мост']],
+  dg:[['۱۵','15'],['۴۰','40'],['۹۰','90'],['۱۲۰','120'],['۲۵۰','250'],['۵۰۰','500'],['۱۰۰۰','1000']],
+  s:[['این غذا چند است','Ин ғизо чанд аст'],['من کباب می‌خواهم','Ман кабоб мехоҳам'],['برنج گران است','Биринҷ гарон аст']],
+  sp:[['غذا','قذا'],['قیمت','غیمت'],['گوشت','گوشط']]},
+ {t:'Паём ва чат',g:'پیام',rule:'Дар паёмҳо одамон кӯтоҳ ва гуфтугӯӣ менависанд: «خوبی؟» = «Хубӣ?» (Шумо хубед?). Ин ҷо «ی»-и охир «ӣ» хонда мешавад.',
+  w:[['پیام','паём'],['خوبی','хубӣ'],['مرسی','мерсӣ'],['کجایی','куҷоӣ'],['زنگ','занг'],['عکس','акс'],['منتظر','мунтазир'],['فردا','фардо']],
+  s:[['سلام خوبی','Салом, хубӣ'],['فردا می‌بینمت','Фардо мебинамат'],['به من زنگ بزن','Ба ман занг зан'],['منتظرت هستم','Мунтазират ҳастам']],
+  sp:[['مرسی','مرصی'],['عکس','اکس'],['منتظر','منتضر']]},
+ {t:'Як ҳарф, ду садо',g:'ی و',rule:'Тоҷикӣ «е» ва «ӣ»-ро ҷудо мекунад, аммо дар хати форсӣ ҳарду бо ی навишта мешаванд: شیر = шер ё шир. «Ӯ» ва «у» ҳам ҳарду бо و: روز = рӯз, زود = зуд. «Ъ» аксар ع аст: شعر = шеър.',
+  w:[['دیر','дер'],['میز','миз'],['شیرین','ширин'],['کوه','кӯҳ'],['دود','дуд'],['روز','рӯз'],['زود','зуд'],['شعر','шеър'],['جمعه','ҷумъа']],
+  s:[['امروز زود آمدم','Имрӯз зуд омадам'],['شعر شیرین است','Шеър ширин аст'],['جمعه به کوه رفتیم','Ҷумъа ба кӯҳ рафтем']],
+  sp:[['جمعه','جمه'],['شعر','شئر'],['کوه','کو']]},
+ {t:'Аломатҳои махсус',g:'اوّل',rule:'Ташдид (ـّـ) ҳарфро дучанд мекунад: اوّل = аввал. Танвин (ـاً) «‑ан» хонда мешавад: فوراً = фавран. Ҳамза (ء ئ أ ؤ) дар тоҷикӣ аксар «ъ» аст: مسئله = масъала. Дар матнҳои оддӣ ташдид аксар навишта намешавад.',
+  w:[['اوّل','аввал'],['فوراً','фавран'],['مسئله','масъала'],['رئیس','раис'],['تقریباً','тақрибан'],['معمولاً','маъмулан'],['حتماً','ҳатман'],['بچّه','бачча']],
+  s:[['حتماً فردا بیا','Ҳатман фардо биё'],['این مسئله مهم است','Ин масъала муҳим аст'],['اوّل سلام بعد کلام','Аввал салом, баъд калом']],
+  sp:[['فوراً','فورن'],['حتماً','حتمن'],['تقریباً','تقریبن']]},
+ {t:'Сарлавҳаҳои хабар',g:'خبر',rule:'Дар хабарҳо ҷумлаҳо расмӣ ва кӯтоҳанд. Мисли тоҷикӣ, феъл дар охир меояд: «Донишгоҳи нав боз шуд» → «دانشگاه جدید باز شد».',
+  w:[['خبر','хабар'],['دولت','давлат'],['کشور','кишвар'],['مردم','мардум'],['جهان','ҷаҳон'],['ورزش','варзиш'],['اقتصاد','иқтисод'],['دانشگاه','донишгоҳ']],
+  s:[['فردا هوا بارانی است','Фардо ҳаво боронӣ аст'],['تیم ما برنده شد','Тими мо баранда шуд'],['دانشگاه جدید باز شد','Донишгоҳи ҷадид боз шуд'],['مردم در خیابان هستند','Мардум дар хиёбон ҳастанд']],
+  sp:[['اقتصاد','اقتساد'],['ورزش','ورذش'],['دولت','دولط']]},
+ {t:'Эрон ва Тоҷикистон',g:'ایران',rule:'Забон як аст, аммо баъзе калимаҳо фарқ мекунанд. Дар Эрон «بیمارستان» (бемористон) мегӯянд, дар Тоҷикистон «беморхона». «یخچال» (яхчол) = яхдон, «مدرسه» (мадраса) = мактаб.',
+  w:[['بیمارستان','бемористон'],['یخچال','яхчол'],['مدرسه','мадраса'],['فرودگاه','фурудгоҳ'],['خودرو','худрав'],['گوشی','гӯшӣ'],['دوچرخه','дучарха'],['ماشین','мошин']],
+  s:[['من به دانشگاه می‌روم','Ман ба донишгоҳ меравам'],['بیمارستان کجاست','Бемористон куҷост'],['گوشی من در ماشین است','Гӯшии ман дар мошин аст']],
+  sp:[['بیمارستان','بیمارسطان'],['فرودگاه','فرودگا'],['مدرسه','مدرصه']]},
+ {t:'Имтиҳон',g:'★',grad:1,rule:'Имтиҳони охир: як матни кӯтоҳи имрӯзаро ҷумла ба ҷумла мехонед. Агар гузаред, шумо хати форсиро мехонед!',
+  w:[['بازار','бозор'],['خریدم','харидам'],['دیدم','дидам'],['گفت','гуфт'],['خوردیم','хӯрдем'],['میوه','мева'],['صبح','субҳ'],['دوستم','дӯстам']],
+  s:[['امروز صبح به بازار رفتم','Имрӯз субҳ ба бозор рафтам'],['نان و میوه خریدم','Нон ва мева харидам'],['در خیابان دوستم را دیدم','Дар хиёбон дӯстамро дидам'],['او گفت فردا به دانشگاه می‌رود','Ӯ гуфт, фардо ба донишгоҳ меравад'],['ما با هم چای خوردیم','Мо бо ҳам чой хӯрдем'],['روز خوبی بود','Рӯзи хубе буд']],
+  sp:[['صبح','سبح'],['خوردیم','خردیم'],['بازار','بازر']]}];
+U4.forEach(L=>{L.u=2;L.m=1;LS.push(L)});
+const UNITS=[{n:1,a:0,e:10,t:'Алифбои форсӣ'},{n:2,a:10,e:20,t:'Калимаҳо ва ҷумлаҳо'},{n:3,a:28,e:36,t:'Хондани матни имрӯза'},{n:4,a:20,e:28,t:'Хондани шеър',opt:1}];
+// display order: the poetry unit (stored at 20-27) comes last and is optional; it opens after unit 2
+const ORDER=UNITS.flatMap(U=>Array.from({length:U.e-U.a},(_,j)=>U.a+j)),DN={};ORDER.forEach((i,p)=>DN[i]=p+1);
+const PREV=i=>i===0?-1:i===28||i===20?19:i-1;
 const nz=t=>t.toLowerCase().replace(/[.,!?«»"'\-‑–—:;]/g,' ').replace(/[ҳ]/g,'х').replace(/ҷ/g,'ч').replace(/ӯ/g,'у').replace(/ӣ/g,'и').replace(/қ/g,'к').replace(/ғ/g,'г').replace(/\s+/g,' ').trim();
 LS.forEach(L=>L.L=L.l?L.l.split(' '):[]);
 // state
@@ -131,7 +170,7 @@ const QP=[{id:'xp',n:30,t:n=>`${n} хол гиред`},{id:'les',n:2,t:n=>`${n} 
 const QMAX=new Set(['cmb','hb']);
 const unitDone=(a,b)=>{for(let i=a;i<b;i++)if(!S.done[i])return false;return true};
 const BD=[['l1','🌱','Қадами аввал','Аввалин дарсро тамом кунед',()=>Object.keys(S.done).length>=1],['l5','📘','Шогирд','5 дарс',()=>Object.keys(S.done).length>=5],
- ['u1','🔤','Алифбодон','Қисми 1 тамом',()=>unitDone(0,10)],['u2','🧩','Ҷумласоз','Қисми 2 тамом',()=>unitDone(10,20)],['u3','📜','Шеърхон','Қисми 3 тамом',()=>unitDone(20,LS.length)],
+ ['u1','🔤','Алифбодон','Қисми 1 тамом',()=>unitDone(0,10)],['u2','🧩','Ҷумласоз','Қисми 2 тамом',()=>unitDone(10,20)],['um','📰','Хонандаи имрӯза','Қисми 3 тамом',()=>unitDone(28,36)],['u3','📜','Шеърхон','Қисми шеър тамом',()=>unitDone(20,28)],
  ['p1','🎯','Бехато','Як дарси бехато',()=>(S.st.perf||0)>=1],['p10','💎','Устоди дақиқ','10 дарси бехато',()=>(S.st.perf||0)>=10],['c10','⚡','Барқ','10 ҷавоби дуруст пай дар пай',()=>(S.st.cmb||0)>=10],
  ['s3','🔥','Оташак','3 рӯз пай дар пай',()=>(S.st.ms||0)>=3],['s7','🌟','Як ҳафта','7 рӯз пай дар пай',()=>(S.st.ms||0)>=7],['s30','🏔️','Қуллаи Помир','30 рӯз пай дар пай',()=>(S.st.ms||0)>=30],
  ['x100','⭐','Сад хол','100 хол',()=>S.xp>=100],['x500','🏅','Панҷсад хол','500 хол',()=>S.xp>=500],['x1k','👑','Ҳазор хол','1000 хол',()=>S.xp>=1000],['v5','🎖️','Сатҳи 5','Ба сатҳи 5 расед',()=>lvlOf(S.xp)>=5],
@@ -164,18 +203,18 @@ const WEAR=(()=>{const y=x=>(92+((x-60)/56)**2*16).toFixed(1),C=['#2b4c9b','#1f8
  toqi:'<g class="wear"><path d="M36 33C36 18 44 11 60 11s24 7 24 22c-8-3-16-4-24-4s-16 1-24 4Z" fill="#1d2226"/><path d="M36 33c8-3 16-4 24-4s16 1 24 4" fill="none" stroke="#f6efe2" stroke-width="2.4"/><g fill="#f6efe2"><path d="M47 25c-1-5 2-8 5-9-1 3 0 6-1 9-1 1-3 1-4 0Z"/><path d="M58 23c-1-5 2-8 5-9-1 3 0 6-1 9-1 1-3 1-4 0Z"/><path d="M69 25c-1-5 2-8 5-9-1 3 0 6-1 9-1 1-3 1-4 0Z"/></g></g>',
  salla:'<g class="wear"><path d="M24 36c-2-16 14-28 36-28s38 12 36 28c-10-5-22-7-36-7s-26 2-36 7Z" fill="#f6efe2" stroke="#b9a88a" stroke-width="2.4" stroke-linejoin="round"/><path d="M30 27c14-6 46-8 62 2M34 18c12-5 40-6 52 3M44 11c8-3 24-3 32 2" fill="none" stroke="#b9a88a" stroke-width="2" stroke-linecap="round"/><path d="M60 2c-5 4-6 10-3 14" fill="none" stroke="#0a7a3c" stroke-width="3" stroke-linecap="round"/><circle cx="60" cy="19" r="4.5" fill="#b3121c" stroke="#e3ab1b" stroke-width="2"/></g>'}})();
 // ---------- path ----------
-const unlocked=i=>i===0||!!S.done[i-1];
-const drawPath=()=>{norm();const box=$('#lpath');if(!box)return;const cur=LS.findIndex((_,i)=>!S.done[i]);
+const unlocked=i=>i===0||!!S.done[PREV(i)];
+const drawPath=()=>{norm();const box=$('#lpath');if(!box)return;const cur=ORDER.find(i=>!S.done[i]&&LS[i].u!==3)??ORDER.find(i=>!S.done[i])??-1;
  const ring=Math.min(1,S.dx/GOAL),C=2*Math.PI*15;
  const lv=lvlOf(S.xp),lp=(S.xp-lvlXp(lv))/(lvlXp(lv+1)-lvlXp(lv));
  $('#lstat').innerHTML=`<span class="st fire${S.last===today()?' on':''}" title="Рӯзҳои пай дар пай${S.frz?' · ҳифз: '+S.frz:''}">${ICON.fire}<b>${S.streak}</b>${S.frz?'<em class="frz">🧊</em>':''}</span><span class="st hp" title="Ҷон">${ICON.heart}<b>${S.hearts}</b></span><button class="st coin" data-g="shop" title="Тилло · мағоза">${COIN}<b>${S.coins}</b></button><button class="st lv" data-g="bdg" title="Сатҳ ${lv} · ${S.xp} хол">${ICON.star}<b>${lv}</b><i style="--p:${lp.toFixed(3)}"></i></button><span class="st goal" title="Ҳадафи рӯз"><svg viewBox="0 0 36 36"><circle cx="18" cy="18" r="15" fill="none" stroke="var(--line)" stroke-width="4"/><circle cx="18" cy="18" r="15" fill="none" stroke="var(--gold)" stroke-width="4" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-ring)}" transform="rotate(-90 18 18)"/></svg><b>${Math.min(S.dx,GOAL)}/${GOAL}</b></span>`;
  drawHub();if(FRZ){gtoast(`<span class="gb">🧊</span><span><small>Ҳифзи силсила</small><b>Силсилаи ${S.streak} рӯз нигоҳ дошта шуд</b></span>`,'coin');FRZ=0}
  const nd=Object.keys(S.done).length;
- let h='';const ub=U=>{const end=(UNITS[UNITS.indexOf(U)+1]?.a??LS.length),dn=LS.slice(U.a,end).filter((_,j)=>S.done[U.a+j]).length;return `${U.a?'</div>':''}<div class="unit u${U.n}"><div><small>Қисми ${U.n}</small><h3>${U.t}</h3><p>${dn} аз ${end-U.a} дарс</p></div><button class="ubtn lPrac"${nd||S.hearts<MAXH?'':' disabled'}>Такрор</button></div><div class="nodes">`};
- LS.forEach((L,i)=>{const x=Math.round(Math.sin(i*1.05)*78),st=S.done[i]?'done':i===cur?'cur':unlocked(i)?'open':'lock';
+ let h='';const ub=U=>{const dn=LS.slice(U.a,U.e).filter((_,j)=>S.done[U.a+j]).length;return `${U.n>1?'</div>':''}<div class="unit ${U.opt?'u3':U.n===3?'um':'u'+U.n}"><div><small>Қисми ${U.n}${U.opt?' · ихтиёрӣ':''}</small><h3>${U.t}</h3><p>${dn} аз ${U.e-U.a} дарс${U.opt?' · барои дӯстдорони шеър':''}</p></div><button class="ubtn lPrac"${nd||S.hearts<MAXH?'':' disabled'}>Такрор</button></div><div class="nodes">`};
+ ORDER.forEach((i,p)=>{const L=LS[i],x=Math.round(Math.sin(p*1.05)*78),st=S.done[i]?'done':i===cur?'cur':unlocked(i)?'open':'lock';
   const U=UNITS.find(u=>u.a===i);if(U)h+=ub(U);const g=L.g||(L.L.length?L.L.slice(0,3).join(''):'★');
-  h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${i+1}: ${esc(L.t)}"><span class="g${[...g].length>3?' sm':''}" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${i+1}. ${esc(L.t)}</span></div>`;
-  if([2,7,12,17,23].includes(i))h+=`<div class="mas" style="--x:${-x}px">${pal()}<span class="say">${{2:'Офарин! Пеш равед!',7:'Қариб тамом!',12:'Ҳоло калимаҳо!',17:'Шумо аллакай мехонед!',23:'Шеър — дили забон!'}[i]}</span></div>`});
+  h+=`<div class="nd ${st}" style="--x:${x}px">${st==='cur'?'<span class="bub">Оғоз</span>':''}<button data-l="${i}" ${st==='lock'?'disabled':''} aria-label="Дарси ${DN[i]}: ${esc(L.t)}"><span class="g${[...g].length>3?' sm':''}" lang="fa">${st==='done'?ICON.check:st==='lock'?ICON.lock:esc(g)}</span></button><span class="nt">${DN[i]}. ${esc(L.t)}</span></div>`;
+  const say={2:'Офарин! Пеш равед!',7:'Қариб тамом!',12:'Ҳоло калимаҳо!',17:'Шумо аллакай мехонед!',30:'Акнун лавҳа ва паёмҳоро мехонед!',23:'Шеър — дили забон!'}[i];if(say)h+=`<div class="mas" style="--x:${-x}px">${pal()}<span class="say">${say}</span></div>`});
  h+='</div>';box.innerHTML=h;
  box.querySelectorAll('.lPrac').forEach(b=>b.addEventListener('click',()=>start(-1)));
  box.querySelectorAll('.nd button').forEach(b=>b.addEventListener('click',()=>start(+b.dataset.l)))};
@@ -228,7 +267,7 @@ const mkLesson=i=>{const L=LS[i],K=known(i),Q=[],ex=[];
   ws.slice(4,6).forEach(w=>ex.push({k:'type',w}));
   pickN(L.sp,2).forEach(([a,b])=>{const w=L.w.find(x=>x[0]===a)||K.W.find(x=>x[0]===a);ex.push({k:'mc',p:`Кадомаш дуруст навишта шудааст${w?': «'+w[1]+'»':''}?`,ans:a,o:shuf([a,b]),ofa:1})});
   if(L.dg)pickN(L.dg,3).forEach(d=>ex.push({k:'mc',p:'Ин рақам чанд аст?',big:d[0],fa:1,ans:d[1],o:opts(d,L.dg,x=>x[1]).map(x=>x[1])}));
-  pickN(L.s,Math.min(3,L.s.length)).forEach(s=>ex.push({k:'order',s,sent:1}));
+  pickN(L.s,L.grad?L.s.length:Math.min(3,L.s.length)).forEach(s=>ex.push({k:'order',s,sent:1}));
   return Q.concat(shuf(ex))}
  ws.filter(w=>[...w[0]].length<=6).slice(4,6).forEach(w=>ex.push({k:'build',w,ex:pickN(K.L.filter(l=>!w[0].includes(l)),3)}));
  if(L.s){ex.push({k:'match',pairs:pickN(L.w.filter(w=>!ex.some(e=>e.pairs?.includes(w))),4)});L.s.forEach(s=>ex.push({k:'order',s}))}
@@ -308,7 +347,7 @@ const finish=()=>{const perfect=R.err===0,first=!R.prac&&!S.done[R.i],xp=R.prac?
  sfx(up?'lvl':'win');buzz([30,40,30]);
  const acc=Math.round(100*R.total/Math.max(1,R.total+R.err));
  lx().querySelector('.bar i').style.width='100%';
- lx().querySelector('.lx-body').innerHTML=`<div class="end">${confetti()}${pal('happy')}<h3>${R.prac?'Такрор тамом шуд!':LS[R.i]?.exam?'Табрик!':perfect?'Бехато! Офарин!':'Дарс тамом шуд!'}</h3>${!R.prac&&LS[R.i]?.exam?'<p class="grad">Шумо акнун хати ниёгонро мехонед!</p><p class="grad fa" lang="fa">شما اکنون خط نیاکان را می‌خوانید</p>':''}${R.prac?'<p>Ҷонҳо пур шуданд ❤ (10)</p>':''}<div class="cards"><div class="sc gold"><small>Хол</small><b>${ICON.star} +${xp}</b></div><div class="sc grn"><small>Дақиқӣ</small><b>${acc}%</b></div><div class="sc red"><small>Пай дар пай</small><b>${ICON.fire} ${S.streak}</b></div><div class="sc tl"><small>Тилло</small><b>${COIN} +${co}</b></div></div>${up?`<p class="lvup">${ICON.star} Сатҳи нав: ${lvlOf(S.xp)}! <span>+10 тилло</span></p>`:''}</div>`;
+ lx().querySelector('.lx-body').innerHTML=`<div class="end">${confetti()}${pal('happy')}<h3>${R.prac?'Такрор тамом шуд!':LS[R.i]?.exam||LS[R.i]?.grad?'Табрик!':perfect?'Бехато! Офарин!':'Дарс тамом шуд!'}</h3>${R.prac?'':LS[R.i]?.grad?'<p class="grad">Шумо акнун хати ниёгонро мехонед!</p><p class="grad fa" lang="fa">شما اکنون خط نیاکان را می‌خوانید</p>':LS[R.i]?.exam?'<p class="grad">Шумо акнун шеъри устодонро мехонед!</p><p class="grad fa" lang="fa">شما اکنون شعر استادان را می‌خوانید</p>':''}${R.prac?'<p>Ҷонҳо пур шуданд ❤ (10)</p>':''}<div class="cards"><div class="sc gold"><small>Хол</small><b>${ICON.star} +${xp}</b></div><div class="sc grn"><small>Дақиқӣ</small><b>${acc}%</b></div><div class="sc red"><small>Пай дар пай</small><b>${ICON.fire} ${S.streak}</b></div><div class="sc tl"><small>Тилло</small><b>${COIN} +${co}</b></div></div>${up?`<p class="lvup">${ICON.star} Сатҳи нав: ${lvlOf(S.xp)}! <span>+10 тилло</span></p>`:''}</div>`;
  const F=lx().querySelector('.lx-foot');F.className='lx-foot';F.querySelector('.fb').innerHTML='';const b=$('#lChk');b.removeEventListener('click',onBtn);b.textContent='Идома';b.disabled=false;b.onclick=()=>close()};
 const confetti=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return'';const c=['#e3ab1b','#b3121c','#0a7a3c','#f2b8c0','#9fd3c7'];let h='<div class="conf" aria-hidden="true">';for(let i=0;i<40;i++)h+=`<i style="left:${Math.random()*100}%;background:${c[i%5]};animation-delay:${(Math.random()*.6).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`;return h+'</div>'};
 const modal=html=>{const m=document.createElement('div');m.className='lmod';m.innerHTML=`<div class="lmb" role="dialog" aria-modal="true">${html}</div>`;document.body.appendChild(m);
@@ -319,6 +358,6 @@ addEventListener('hashchange',()=>{if(R){lx()?.remove();document.documentElement
 const pool=()=>{const md=Math.max(-1,...Object.keys(S.done).map(Number)),K=known(Math.min(LS.length-1,Math.max(2,md+1)));
  const seen=new Set(),Lt=[];for(const l of K.L){const c=LT[l]?.[0];if(c&&!seen.has(c)){seen.add(c);Lt.push([l,c])}}
  const sw=new Set(),W=[];for(const w of K.W){if(!sw.has(w[1])&&!w[0].includes(' ')&&!w[0].includes('_')){sw.add(w[1]);W.push([w[0],w[1]])}}return{L:Lt,W}};
-window.KLearn={show:drawPath,get _r(){return R},G:{get S(){return S},save,sfx,buzz,reward,ev,pal,ICON,COIN,esc,shuf,confetti,pool,lvlOf,draw:drawPath,toast:gtoast}};
+window.KLearn={show:drawPath,get _r(){return R},G:{dn:i=>DN[i],get S(){return S},save,sfx,buzz,reward,ev,pal,ICON,COIN,esc,shuf,confetti,pool,lvlOf,draw:drawPath,toast:gtoast}};
 drawPath();
 })();
