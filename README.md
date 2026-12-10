@@ -16,7 +16,7 @@
 
 ### ۲. بعد از تغییر فایل‌های اصلی، `VER` را در `sw.js` بالا ببرید
 ```js
-const VER='khat-v11'   // ← دفعهٔ بعد: khat-v12
+const VER='khat-v12'   // ← دفعهٔ بعد: khat-v13
 ```
 فایل‌های اصلی (shell): `index.html` · `learn.js` · `games.js` · `travel.js` · `manifest.webmanifest` · `fonts/` · `icons/`
 اگر `VER` عوض نشود، کاربران و اپ اندروید تغییر را دیر می‌بینند.

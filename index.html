@@ -70,6 +70,13 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 :root[data-theme=dark] .abc span{color:#ff8a80}
 @media(prefers-color-scheme:dark){:root:not([data-theme=light]) .abc span{color:#ff8a80}}
 .abc small{grid-column:1/-1;font-size:13px;color:var(--soft);line-height:1.3}
+.how details{border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:0 clamp(16px,2.4vw,24px)}
+.how summary{cursor:pointer;font-weight:800;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.how summary::-webkit-details-marker{display:none}
+.how summary::after{content:"+";font-size:26px;line-height:1;color:var(--redT)}
+.how details[open] summary::after{content:"−"}
+.how details>div{padding-bottom:22px}
+.how details>.notes{margin-top:8px}
 .notes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:24px}
 .notes h3{font-size:19px;margin:0 0 6px}
 .notes p{margin:0;color:var(--soft)}
@@ -94,12 +101,6 @@ nav.tabs a.tab[aria-current=page]{background:#fff;color:var(--red2)}
 .fav[aria-pressed=true] path{fill:currentColor}
 .fav:active svg{transform:scale(1.25)}
 .day .lbl .fav{width:40px;min-height:40px}
-.hgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:28px;align-items:stretch}
-.hgrid .day{margin-bottom:0}
-.qc{display:flex;flex-direction:column;gap:10px;border:1.5px solid var(--line);border-radius:20px;padding:clamp(16px,2.4vw,24px);background:var(--card)}
-.qc label a{font-size:14px;color:var(--red);text-decoration:none;font-weight:700}
-.qc textarea{flex:none;min-height:110px;background:var(--bg);font-size:17px}
-.qc .out{font-size:clamp(24px,2.6vw,30px);line-height:1.8;min-height:1.8em}
 .sh2{font-size:clamp(26px,3.2vw,34px);margin:0 0 16px}
 .poets{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:16px}
 .poet{position:relative;overflow:hidden;display:flex;flex-direction:column;gap:2px;text-decoration:none;color:var(--ink);border:1.5px solid var(--line);border-radius:20px;padding:22px 20px 18px;background:var(--card);transition:transform .2s,box-shadow .2s,border-color .2s}
@@ -305,9 +306,9 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
 .pager{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-top:22px}
 .empty{color:var(--soft);padding:24px 0}
 @media(max-width:480px){nav.tabs .brand{display:none}}
-@media(max-width:860px){.hgrid{grid-template-columns:minmax(0,1fr)}}
+
 @media(max-width:760px){
- .bnav{display:grid;grid-template-columns:repeat(5,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -20px rgb(0 0 0/.35)}
+ .bnav{display:grid;grid-template-columns:repeat(4,1fr);position:fixed;left:0;right:0;bottom:0;z-index:40;background:color-mix(in srgb,var(--bg) 86%,transparent);-webkit-backdrop-filter:blur(16px) saturate(1.6);backdrop-filter:blur(16px) saturate(1.6);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -10px 30px -20px rgb(0 0 0/.35)}
  .bnav a{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:54px;text-decoration:none;color:var(--soft);font-size:12px;font-weight:700}
  .bnav i{display:grid;place-items:center;width:52px;height:30px;border-radius:999px;transition:background .2s}
  .bnav svg{width:22px;height:22px}
@@ -316,7 +317,7 @@ mark{background:color-mix(in srgb,var(--gold) 45%,transparent);color:inherit;bor
  .bnav a[aria-current=page] path{fill:color-mix(in srgb,currentColor 18%,transparent)}
  body{padding-bottom:calc(68px + env(safe-area-inset-bottom))}
  .toast{bottom:calc(84px + env(safe-area-inset-bottom))}
- #tTool,#tFav,#tLearn{display:none}
+ #tFav,#tLearn{display:none}
  .bnav a{font-size:11px}
 }
 @media(max-width:860px){.shn{grid-template-columns:minmax(0,1fr)}.toc{display:none}.msel{display:block;margin-bottom:20px}}
@@ -557,7 +558,7 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#tool" id="tTool">Табдил</a><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div><button class="thm" id="thm" type="button"></button></nav>
+<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div><button class="thm" id="thm" type="button"></button></nav>
 <header class="band head">
 <div class="wrap">
 <div>
@@ -570,32 +571,8 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 <div class="orn" aria-hidden="true"><svg><defs><pattern id="ro" width="44" height="22" patternUnits="userSpaceOnUse"><circle cx="22" cy="11" r="7" fill="#e3ab1b"/><circle cx="22" cy="11" r="3" fill="#8e0d15"/><path d="M0 11h12M32 11h12" stroke="#e3ab1b" stroke-width="1.5"/><circle cx="0" cy="11" r="2.5" fill="#0a7a3c"/><circle cx="44" cy="11" r="2.5" fill="#0a7a3c"/></pattern></defs><rect width="100%" height="22" fill="url(#ro)"/></svg></div>
 
 <main id="vHome" hidden>
-<section class="band">
-<div class="wrap"><div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="56" height="56"><div><b>«Хат»-ро ҳамчун барнома насб кунед</b><span>Аз экрани асосии телефон кушоед, ҳатто бе интернет.</span></div><button class="pri" id="instB">Насб кардан</button><button class="instX" id="instX" aria-label="Пӯшидан">×</button></div></div>
-<div class="wrap hgrid">
-<div class="day" id="hDay"><div class="lbl"><span>Шеъри рӯз</span></div><p class="small">Бор мешавад…</p></div>
-<div class="qc"><label for="qsrc">Табдили зуд <a href="#tool" id="qGo">Пурра →</a></label><textarea id="qsrc" spellcheck="false" placeholder="Бо кириллӣ нависед…"></textarea><p class="out" id="qout" lang="fa" aria-live="polite"></p></div>
-</div>
-</section>
-<section class="band" style="padding-top:0">
-<div class="wrap"><h2 class="sh2">Шоирон</h2><div class="poets" id="poets"></div></div>
-</section>
-</main>
-
-<main id="vPoets" hidden>
-<section class="band"><div class="wrap"><div class="poets" id="poets2"></div></div></section>
-</main>
-
-<main id="vFav" hidden>
-<section class="band"><div class="wrap"><ol class="cps" id="favs"></ol></div></section>
-</main>
-
-<main id="vLearn" hidden>
-<section class="band"><div class="lwrap"><div class="lstat" id="lstat"></div><div id="lpath"></div></div></section>
-</main>
-
-<main id="vTool" hidden>
 <section class="band" id="tool">
+<div class="wrap"><div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="56" height="56"><div><b>«Хат»-ро ҳамчун барнома насб кунед</b><span>Аз экрани асосии телефон кушоед, ҳатто бе интернет.</span></div><button class="pri" id="instB">Насб кардан</button><button class="instX" id="instX" aria-label="Пӯшидан">×</button></div></div>
 <div class="wrap tool">
 <div class="pane p-in">
 <label for="src">Кириллӣ <span class="small" id="cnt">0 калима</span></label>
@@ -611,22 +588,41 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 </div>
 </section>
 
-<section class="band sec" style="padding-top:0">
-<div class="wrap">
+<section class="band" style="padding-top:0">
+<div class="wrap"><div class="day" id="hDay"><div class="lbl"><span>Шеъри рӯз</span></div><p class="small">Бор мешавад…</p></div></div>
+</section>
+<section class="band" style="padding-top:0">
+<div class="wrap"><h2 class="sh2">Шоирон</h2><div class="poets" id="poets"></div></div>
+</section>
+<section class="band sec how" style="padding-top:0">
+<div class="wrap"><details><summary>Табдил чӣ гуна кор мекунад?</summary>
+<div>
 <h2>Ҳарфҳо чӣ гуна мегузаранд</h2>
 <p class="lede">Хати форсӣ аз рост ба чап навишта мешавад ва садоноки кӯтоҳро аксар вақт намеорад. Барои ҳамин «Самарқанд» <span class="fa">سمرقند</span> мешавад, на «Самарқанд» бо ҳар ҳарф.</p>
 <div class="abc" id="abc"></div>
 </div>
-</section>
 
-<section class="band sec" style="padding-top:0">
-<div class="wrap notes">
+<div class="notes">
 <div><h3>Чаро баъзе калимаҳо фарқ мекунанд</h3><p>Як ҳарфи кириллӣ метавонад ба якчанд ҳарфи форсӣ рост ояд: «с» гоҳо <span class="fa">س</span>, гоҳо <span class="fa">ص</span> ё <span class="fa">ث</span> аст. Луғати дохилӣ калимаҳои маъмулро дуруст менависад, боқӣ тахминӣ аст.</p></div>
 <div><h3>Изофа ва пасвандҳо</h3><p>«Китоби ман» ба <span class="fa">کتاب من</span> табдил меёбад, «-ҳо» ба <span class="fa">‌ها</span>, «ме-» ба <span class="fa">می‌</span>. Ин ҳамон тавр аст, ки дар Эрон ва Афғонистон менависанд.</p></div>
 <div><h3>Матни шумо дар куҷост</h3><p>Ҳамаи табдил дар браузери шумо мешавад. Матн ба ҳеҷ ҷо фиристода намешавад ва танҳо дар ҳамин дастгоҳ нигоҳ дошта мешавад.</p></div>
 </div>
+</details></div>
 </section>
 </main>
+
+<main id="vPoets" hidden>
+<section class="band"><div class="wrap"><div class="poets" id="poets2"></div></div></section>
+</main>
+
+<main id="vFav" hidden>
+<section class="band"><div class="wrap"><ol class="cps" id="favs"></ol></div></section>
+</main>
+
+<main id="vLearn" hidden>
+<section class="band"><div class="lwrap"><div class="lstat" id="lstat"></div><div id="lpath"></div></div></section>
+</main>
+
 
 <main id="vShn" hidden>
 <section class="band">
@@ -654,7 +650,6 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 </footer>
 <nav class="bnav" aria-label="Менюи асосӣ">
 <a href="#home" data-v="home"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 10.5 12 3.5l8.5 7V20a1 1 0 0 1-1 1H15v-6H9v6H4.5a1 1 0 0 1-1-1z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Хона</a>
-<a href="#tool" data-v="tool"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h14l-3.5-3.5M20 16H6l3.5 3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Табдил</a>
 <a href="#omuzish" data-v="learn"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 9 12 4.5 21.5 9 12 13.5z M6.5 11v4.5c0 1.6 2.5 3 5.5 3s5.5-1.4 5.5-3V11 M21.5 9v5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/></svg></i>Омӯзиш</a>
 <a href="#shoiron" data-v="poets"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6.5C10 5 7 4.5 3.5 5v13.5c3.5-.5 6.5 0 8.5 1.5 2-1.5 5-2 8.5-1.5V5C17 4.5 14 5 12 6.5zM12 6.5V20" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Шоирон</a>
 <a href="#pisandida" data-v="fav"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7a4.3 4.3 0 0 1 7.5 2.8C19.5 15.4 12 20 12 20z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></svg></i>Писандида</a>
@@ -751,7 +746,7 @@ $('#cp').addEventListener('click',async()=>{try{await navigator.clipboard.writeT
 const loadDict=async()=>{const el=$('#dst');try{const r=await fetch('dict.json');if(!r.ok)throw 0;const rd=r.body.getReader(),parts=[];let got=0;
  for(;;){const{done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;el.textContent='Луғат бор мешавад… '+(got/1048576).toFixed(1)+' МБ'}
  const txt=new TextDecoder().decode(await new Blob(parts).arrayBuffer());const arr=JSON.parse(txt);const o={};for(const[k,v]of arr)o[k]=v;BIG=o;buildLD();
- el.textContent='Луғат: '+(arr.length+Object.keys(D).length).toLocaleString('ru-RU')+' калима';render();qr()}catch(e){el.textContent='Луғати калон бор нашуд; танҳо луғати хурд кор мекунад.'}};
+ el.textContent='Луғат: '+(arr.length+Object.keys(D).length).toLocaleString('ru-RU')+' калима';render()}catch(e){el.textContent='Луғати калон бор нашуд; танҳо луғати хурд кор мекунад.'}};
 
 const TT=['Оғози китоб','Каюмарс','Ҳушанг','Таҳмурас','Ҷамшед','Заҳҳок','Фаридун','Манучеҳр','Нӯзар','Зави Таҳмосп','Гаршосп','Кайқубод','Кайковус ва ҷанги Мозандарон','Кайковус ва шоҳи Ҳомаварон','Рустам ва Сӯҳроб','Достони Сиёвуш','Подшоҳии Кайхусрав','Достони Фуруд, писари Сиёвуш','Достони Комуси Кашонӣ','Рустам ва Хоқони Чин','Рустам ва Аквони дев','Бежан ва Манижа','Достони дувоздаҳ рух','Ҷанги бузурги Кайхусрав бо Афросиёб','Подшоҳии Лӯҳросп','Подшоҳии Гуштосп','Ҳафт хони Исфандёр','Рустам ва Исфандёр','Рустам ва Шағод','Подшоҳии Баҳман','Подшоҳии Ҳумой','Подшоҳии Дороб','Подшоҳии Доро, писари Дороб','Подшоҳии Сикандар','Подшоҳии Ашкониён','Подшоҳии Ардашери Бобакон','Подшоҳии Шопур, писари Ардашер','Подшоҳии Урмузд','Подшоҳии Баҳроми Урмузд','Подшоҳии Баҳроми Баҳром','Подшоҳии Баҳроми Баҳромиён','Подшоҳии Нарсӣ','Подшоҳии Урмузди Нарсӣ','Подшоҳии Шопури Зулактоф','Подшоҳии Ардашери Накукор','Подшоҳии Шопури сеюм','Подшоҳии Баҳроми Шопур','Подшоҳии Яздгирди Базагар','Подшоҳии Баҳроми Гӯр','Подшоҳии Яздгирд, писари Баҳроми Гӯр','Подшоҳии Қубод','Подшоҳии Кисрои Нӯшинравон','Подшоҳии Ҳурмузд','Подшоҳии Хусрави Парвиз','Подшоҳии Шерӯя','Подшоҳии Ардашери Шерӯй','Подшоҳии Фароин','Подшоҳии Пӯрондухт','Подшоҳии Озармдухт','Подшоҳии Фаррухзод','Подшоҳии Яздгирд'];
 const LIB={
@@ -823,10 +818,6 @@ const NM=Object.fromEntries(PO.map(p=>[p[0],p[2]])),CNT={rudaki:492,shn:34103,kh
 const cards=PO.map(([k,f,n,y,w])=>`<a class="poet" href="#${HASH[k]}"><span class="pf" lang="fa">${f}</span><b>${n}</b><span class="yr">${y}</span><span class="wk">${w} · ${nf(CNT[k])} ${LIB[k].unit}</span></a>`).join('');
 $('#poets').innerHTML=cards;$('#poets2').innerHTML=cards;
 const openAt=(k,c,i)=>{PEND={k,c,i};if(location.hash==='#'+HASH[k])openLib(k);else location.hash=HASH[k]};
-// quick converter
-const qs=$('#qsrc'),qr=()=>{$('#qout').innerHTML=translit(qs.value,true)};
-qs.value='Бӯи ҷӯи Мӯлиён ояд ҳаме';qs.addEventListener('input',qr);qr();
-$('#qGo').addEventListener('click',()=>{if(qs.value.trim()){src.value=qs.value;render()}});
 
 // install as an app
 const STANDALONE=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
@@ -865,17 +856,18 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)ret
  saveFav();document.querySelectorAll('.fav').forEach(x=>{if(x.dataset.id===id)x.setAttribute('aria-pressed',j<0)});if(!$('#vFav').hidden)drawFav()});
 $('#favs').addEventListener('click',async e=>{const a=e.target.closest('.fsrc');if(a){e.preventDefault();const f=FAV[+a.dataset.n];openAt(f.k,f.c,f.i);return}
  const b=e.target.closest('.cpy');if(!b)return;const f=FAV[+b.dataset.n];const t=f.l.map(l=>l[0]).join('\n')+'\n\n'+f.l.map(l=>l[1]).join('\n')+'\n— '+LIB[f.k].by;try{await navigator.clipboard.writeText(t);toast('Нусха гирифта шуд')}catch(err){toast('Нусха нашуд')}});
-const VW={'':'home',home:'home',tool:'tool',omuzish:'learn',shoiron:'poets',pisandida:'fav'};
+const VW={'':'home',home:'home',tool:'home',omuzish:'learn',shoiron:'poets',pisandida:'fav'};
 const HD={home:['Шеъри форсу тоҷик бо ду хат','Матни кириллиро ба хати форсӣ табдил диҳед ва Рӯдакӣ, Фирдавсӣ, Хайём, Мавлоно, Саъдӣ ва Ҳофизро бо кириллӣ ва хати ниёгон паҳлӯи ҳам хонед.','خط'],tool:HD0,poets:['Шоирон','Шаш устоди шеъри форсу тоҷик: шоиреро интихоб кунед ва хонед.','شاعران'],learn:['Хати форсиро омӯзед','Дарсҳои кӯтоҳ ва бозимонанд: ҳар рӯз чанд дақиқа машқ кунед ва хати ниёгонро қадам ба қадам ёд гиред.','آموزش'],fav:['Писандидаҳо','Шеърҳое, ки бо ♥ нишон додаед. Онҳо танҳо дар ҳамин дастгоҳ нигоҳ дошта мешаванд.','برگزیده‌ها']};
 const route=()=>{const hs=location.hash.slice(1),k=KEYS[hs]||null,v=k?'lib':(VW[hs]||'home');
- $('#vHome').hidden=v!=='home';$('#vTool').hidden=v!=='tool';$('#vShn').hidden=v!=='lib';$('#vPoets').hidden=v!=='poets';$('#vFav').hidden=v!=='fav';$('#vLearn').hidden=v!=='learn';
+ $('#vHome').hidden=v!=='home';$('#vShn').hidden=v!=='lib';$('#vPoets').hidden=v!=='poets';$('#vFav').hidden=v!=='fav';$('#vLearn').hidden=v!=='learn';
  document.querySelectorAll('nav.tabs a.tab').forEach(a=>a.removeAttribute('aria-current'));
- const cur=k?$(`nav.tabs a[data-k="${k}"]`):v==='tool'?$('#tTool'):v==='fav'?$('#tFav'):v==='learn'?$('#tLearn'):null;
+ const cur=k?$(`nav.tabs a[data-k="${k}"]`):v==='fav'?$('#tFav'):v==='learn'?$('#tLearn'):null;
  if(cur){cur.setAttribute('aria-current','page');const w=$('nav.tabs .wrap');w.scrollLeft=cur.offsetLeft-(w.clientWidth-cur.offsetWidth)/2}
  const bv=v==='lib'?'poets':v;document.querySelectorAll('.bnav a').forEach(a=>a.dataset.v===bv?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
  const h=k?[LIB[k].h,LIB[k].p,LIB[k].b]:HD[v];$('#hT').textContent=h[0];$('#hP').textContent=h[1];$('#hB').textContent=h[2];
  if(k)openLib(k);else if(v==='home')drawHome();else if(v==='fav')drawFav();else if(v==='learn')window.KLearn?.show()};
-addEventListener('hashchange',()=>{route();scrollTo(0,0)});route();
+const toTool=()=>{if(location.hash==='#tool')requestAnimationFrame(()=>{$('#tool').scrollIntoView();src.focus({preventScroll:true})})};
+addEventListener('hashchange',()=>{route();scrollTo(0,0);toTool()});route();toTool();
 const start=data=>{let v=typeof data.t==='string'?data.t:null;if(v==null){try{v=localStorage.getItem('khat')}catch(e){}}src.value=v||EX[0][1];render();window.claude?.hot?.snapshot?.(()=>st);loadDict()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }

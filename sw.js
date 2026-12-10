@@ -1,5 +1,5 @@
 // Offline support for «Хат». Bump VER when the app shell changes.
-const VER='khat-v11',SHELL=['./','index.html','learn.js','games.js','travel.js','fonts/nastaliq.woff2','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
+const VER='khat-v12',SHELL=['./','index.html','learn.js','games.js','travel.js','fonts/nastaliq.woff2','manifest.webmanifest','icons/icon-192.png','icons/icon-512.png'];
 const IDX=['rudaki/index.json','shn/index.json','khayyam/index.json','rumi/index.json','saadi/index.json','hafez/index.json','variants.json','dict.json'];
 self.addEventListener('install',e=>{e.waitUntil(Promise.all([caches.open(VER).then(c=>c.addAll(SHELL)),caches.open('khat-data').then(c=>c.addAll(IDX)).catch(()=>{})]).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==VER&&k!=='khat-data').map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
