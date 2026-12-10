@@ -16,9 +16,9 @@
 
 ### ۲. بعد از تغییر فایل‌های اصلی، `VER` را در `sw.js` بالا ببرید
 ```js
-const VER='khat-v12'   // ← دفعهٔ بعد: khat-v13
+const VER='khat-v13'   // ← دفعهٔ بعد: khat-v14
 ```
-فایل‌های اصلی (shell): `index.html` · `learn.js` · `games.js` · `travel.js` · `manifest.webmanifest` · `fonts/` · `icons/`
+فایل‌های اصلی (shell): `index.html` · `learn.js` · `games.js` · `travel.js` · `bio.js` · `manifest.webmanifest` · `fonts/` · `icons/`
 اگر `VER` عوض نشود، کاربران و اپ اندروید تغییر را دیر می‌بینند.
 
 > فایل‌های JSON (شعرها، `dict.json`، `variants.json`) در کش جدای `khat-data` هستند و با عوض کردن `VER` پاک نمی‌شوند.
@@ -58,6 +58,7 @@ const VER='khat-v12'   // ← دفعهٔ بعد: khat-v13
 | `learn.js` | بخش «Омӯзиш»: درس‌ها، نقشه، XP، نشان‌ها |
 | `games.js` | بازی‌ها: «Ҳарфборон» و «Хотира» |
 | `travel.js` | «Роҳи Абрешим» (سفر جادهٔ ابریشم) |
+| `bio.js` | زندگی‌نامهٔ شاعران (کارت «Зиндагинома» بالای صفحهٔ هر شاعر). افسانه‌ها را با «Ривоят» مشخص کنید. |
 | `sw.js` | Service Worker برای کار آفلاین |
 | `manifest.webmanifest` | تنظیمات PWA (اسم، آیکون، رنگ) |
 | `dict.json` · `variants.json` | فرهنگ لغت و گونه‌های املایی برای تبدیل |
