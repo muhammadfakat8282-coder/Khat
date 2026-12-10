@@ -98,6 +98,44 @@ button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offse
 .bio-tl a span{font-size:12px;color:var(--soft)}
 .bio-tl a[aria-current]{border-color:var(--red);background:color-mix(in srgb,var(--red) 10%,var(--bg))}
 .bio-tl a[aria-current] b{color:var(--redT)}
+.yalda,.falc{display:flex;align-items:center;gap:14px;text-decoration:none;border-radius:20px;padding:14px 18px;margin-bottom:20px}
+.yalda{color:#fff;background:radial-gradient(circle at 85% 20%,#e0344a 0,transparent 45%),linear-gradient(120deg,#5a0a14,#9e1424 60%,#c2182b);box-shadow:0 14px 30px -18px #7a0f1c}
+.yalda b,.falc b{display:block;font-size:18px}
+.yalda small{display:block;opacity:.9;font-size:14px}
+.y-seeds{flex:none;width:46px;height:46px;border-radius:50%;background:radial-gradient(circle at 30% 35%,#ffd2d8 0 3px,transparent 4px),radial-gradient(circle at 62% 30%,#ffd2d8 0 3px,transparent 4px),radial-gradient(circle at 45% 60%,#ffd2d8 0 3px,transparent 4px),radial-gradient(circle at 70% 66%,#ffd2d8 0 3px,transparent 4px),radial-gradient(circle at 25% 72%,#ffd2d8 0 3px,transparent 4px),#d61f3a;box-shadow:inset 0 0 0 3px #7a0f1c}
+.y-go{margin-inline-start:auto;font-weight:800;white-space:nowrap}
+.yalda .y-go{background:#fff;color:#9e1424;border-radius:999px;padding:8px 14px;font-size:14px}
+.falc{border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.falc small{display:block;color:var(--soft);font-size:14px}
+.falc .y-go{color:var(--redT);font-size:15px}
+.falc-b{flex:none;width:46px;height:56px;border-radius:6px 10px 10px 6px;background:linear-gradient(90deg,#5a0a14 0 5px,var(--red) 5px);color:var(--gold);display:grid;place-items:center;font-family:KhatNastaliq,serif;font-size:17px;box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--gold) 50%,transparent)}
+@media(max-width:520px){.yalda .y-go,.falc .y-go{display:none}}
+.fal{position:fixed;inset:0;z-index:80;background:var(--bg);display:flex;flex-direction:column}
+.fal-t{display:flex;padding:10px max(4vw,14px)}
+.fal-b{flex:1;overflow:auto;padding:0 max(4vw,16px) calc(28px + env(safe-area-inset-bottom))}
+.fal-in,.fal-g{max-width:640px;margin:0 auto}
+.fal-in{text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.fal-in h2{margin:14px 0 0;font-size:clamp(26px,4vw,34px)}
+.fal-in>p{color:var(--soft);margin:0}
+.fal-in blockquote{margin:14px 0 22px;padding:18px 20px;border-radius:18px;background:var(--card);border:1.5px solid var(--line)}
+.fal-in blockquote p{margin:0;line-height:1.7}
+.fal-in blockquote .fa{margin-top:10px;font-size:20px;line-height:2}
+.book{position:relative;width:120px;height:150px;perspective:600px;margin-top:10px}
+.book::before{content:"";position:absolute;inset:4px 0 0 6px;border-radius:4px 10px 10px 4px;background:repeating-linear-gradient(0deg,#f4ece2 0 3px,#e5d9cb 3px 4px);box-shadow:0 18px 30px -16px rgb(0 0 0/.5)}
+.book i{position:absolute;inset:0;border-radius:4px 12px 12px 4px;background:linear-gradient(90deg,#5a0a14 0 10px,var(--red) 10px);box-shadow:inset 0 0 0 3px color-mix(in srgb,var(--gold) 60%,transparent);transform-origin:left center;transition:transform 1s cubic-bezier(.4,.1,.2,1)}
+.book b{position:absolute;inset:0;display:grid;place-items:center;padding:14px 10px 14px 20px;text-align:center;color:var(--gold);font-family:KhatNastaliq,serif;font-size:20px;line-height:1.6;pointer-events:none;transition:opacity .3s}
+.book.open i{transform:rotateY(-165deg)}
+.book.open b{opacity:0}
+@media(prefers-reduced-motion:reduce){.book i,.book b{transition:none}}
+.fal-l{text-align:center;font-weight:800;color:var(--redT);letter-spacing:.04em;margin:6px 0 16px}
+.fal-bs{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
+.fal-bs li{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:4px 24px;padding:14px 18px;border-radius:16px;background:var(--card);border:1.5px solid var(--line);animation:slin .4s ease-out both}
+.fal-bs p{margin:0;line-height:1.75}
+.fal-bs .fa p{font-size:21px;line-height:2}
+.fal-a{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:22px 0 10px}
+.fal-in .lbtn,.fal-a .lbtn{margin:0;width:min(100%,320px)}
+.fal-a .lbtn.ghost{box-shadow:none}
+.fal-a2{display:flex;gap:10px;justify-content:center;align-items:center}
 .how details{border:1.5px solid var(--line);border-radius:20px;background:var(--card);padding:0 clamp(16px,2.4vw,24px)}
 .how summary{cursor:pointer;font-weight:800;font-size:18px;padding:18px 0;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:12px}
 .how summary::-webkit-details-marker{display:none}
@@ -600,6 +638,7 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 
 <main id="vHome" hidden>
 <section class="band" id="tool">
+<div class="wrap"><a class="yalda" id="yalda" href="#fol" hidden><span class="y-seeds" aria-hidden="true"></span><span><b>Шаби Ялдо муборак!</b><small>Дарозтарин шаби сол. Фоли Ҳофиз кушоед</small></span><span class="y-go">Фол кушоед →</span></a></div>
 <div class="wrap"><div class="inst" id="inst" hidden><img src="icons/icon-192.png" alt="" width="56" height="56"><div><b>«Хат»-ро ҳамчун барнома насб кунед</b><span>Аз экрани асосии телефон кушоед, ҳатто бе интернет.</span></div><button class="pri" id="instB">Насб кардан</button><button class="instX" id="instX" aria-label="Пӯшидан">×</button></div></div>
 <div class="wrap tool">
 <div class="pane p-in">
@@ -617,6 +656,7 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 </section>
 
 <section class="band" style="padding-top:0">
+<div class="wrap"><a class="falc" href="#fol"><span class="falc-b" lang="fa" aria-hidden="true">حافظ</span><span><b>Фоли Ҳофиз</b><small>Ният кунед ва девонро кушоед</small></span><span class="y-go">Кушодан →</span></a></div>
 <div class="wrap"><div class="day" id="hDay"><div class="lbl"><span>Шеъри рӯз</span></div><p class="small">Бор мешавад…</p></div></div>
 </section>
 <section class="band" style="padding-top:0">
@@ -658,6 +698,7 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 <aside class="toc" id="toc" aria-label="Мундариҷа"></aside>
 <div class="reader">
 <section class="bio" id="bio" aria-label="Зиндагинома"></section>
+<a class="falc" id="falP" href="#fol" hidden><span class="falc-b" lang="fa" aria-hidden="true">حافظ</span><span><b>Фоли Ҳофиз</b><small>Ният кунед ва девонро кушоед</small></span><span class="y-go">Кушодан →</span></a>
 <div class="msel"><label for="chSel" class="small" id="selL">Достон</label><select id="chSel"></select></div>
 <div class="day" id="day"><div class="lbl"><span>Шеъри рӯз</span></div><div class="tj"><p class="small">Бор мешавад…</p></div><div class="fa"></div></div>
 <div class="rh">
@@ -830,7 +871,7 @@ const drawDay=async(rnd)=>{const k=sh.k;const dn=rnd?Math.floor(Math.random()*1e
   D.querySelector('.dGo').addEventListener('click',()=>goCh(P.c,Math.floor(P.i/L().per),P.i));$('#dRnd')?.addEventListener('click',()=>drawDay(true))}catch(e){$('#day').hidden=true}};
 const setMode=m=>{sh.m=m;const r=$('.reader');r.classList.toggle('only-tj',m==='tj');r.classList.toggle('only-fa',m==='fa');document.querySelectorAll('[data-m]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.m===m));saveSh()};
 let PEND=null;
-const drawBio=k=>{const B=$('#bio');B.innerHTML=window.KBIO?KBIO.html(k,HASH):'';B.hidden=!B.innerHTML};
+const drawBio=k=>{const B=$('#bio');B.innerHTML=window.KBIO?KBIO.html(k,HASH):'';B.hidden=!B.innerHTML;$('#falP').hidden=k!=='hafez'};
 const openLib=async k=>{if(sh.k===k){if(PEND&&PEND.k===k&&IDX[k]){const P=PEND;PEND=null;goCh(P.c,Math.floor(P.i/L().per),P.i)}return}sh.k=k;drawBio(k);const st=SS[k]||{};sh.c=st.c||0;sh.p=st.p||0;sh.q='';$('#q').value='';setMode(sh.m);
  $('#toc').innerHTML='';$('#cps').innerHTML='<li class="empty">Бор мешавад…</li>';$('#day').innerHTML='<div class="lbl"><span>'+L().day+'</span></div><p class="small">Бор мешавад…</p>';
  try{await loadIdx(k)}catch(e){$('#cps').innerHTML='<li class="empty">Бор нашуд.</li>';return}
@@ -887,7 +928,33 @@ document.addEventListener('click',e=>{const b=e.target.closest('.fav');if(!b)ret
  saveFav();document.querySelectorAll('.fav').forEach(x=>{if(x.dataset.id===id)x.setAttribute('aria-pressed',j<0)});if(!$('#vFav').hidden)drawFav()});
 $('#favs').addEventListener('click',async e=>{const a=e.target.closest('.fsrc');if(a){e.preventDefault();const f=FAV[+a.dataset.n];openAt(f.k,f.c,f.i);return}
  const b=e.target.closest('.cpy');if(!b)return;const f=FAV[+b.dataset.n];const t=f.l.map(l=>l[0]).join('\n')+'\n\n'+f.l.map(l=>l[1]).join('\n')+'\n— '+LIB[f.k].by;try{await navigator.clipboard.writeText(t);toast('Нусха гирифта шуд')}catch(err){toast('Нусха нашуд')}});
-const VW={'':'home',home:'home',tool:'home',omuzish:'learn',shoiron:'poets',pisandida:'fav'};
+// Фоли Ҳофиз
+const FAL_N=[300,190];
+const ICON_X='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>';
+document.addEventListener('click',e=>{const a=e.target.closest('a[href="#fol"]');if(!a)return;e.preventDefault();falShow()});
+const falClose=()=>{$('#fal')?.remove();document.documentElement.classList.remove('lx-on');removeEventListener('keydown',falKey);if(location.hash==='#fol')history.replaceState(null,'',location.pathname+location.search+'#home')};
+const falKey=e=>{if(e.key==='Escape')falClose()};
+const falTxt=(n,g)=>'Фоли Ҳофиз · Ғазали '+n+'\n\n'+g.map(l=>l[0]).join('\n')+'\n\n'+g.map(l=>l[1]).join('\n')+'\n\n— «Хат» · https://khattj.com/#fol';
+const falNiyat=()=>{const F=$('#fal .fal-b');F.innerHTML=`<div class="fal-in"><div class="book" aria-hidden="true"><i></i><b lang="fa">دیوان حافظ</b></div><h2>Фоли Ҳофиз</h2><p>Лаҳзае ором шавед, ният кунед ва дар дил бигӯед:</p>
+<blockquote><p>Эй Ҳофизи Шерозӣ, ту маҳрами ҳар розӣ! Туро ба Худо ва ба Шохи Наботат қасам, ки ҳар чӣ салоҳу маслиҳат мебинӣ, барои ман ошкор созӣ.</p><p class="fa" lang="fa" dir="rtl">ای حافظ شیرازی، تو محرم هر رازی! تو را به خدا و به شاخ نباتت قسم، که هر چه صلاح و مصلحت می‌بینی، برایم آشکار سازی.</p></blockquote>
+<button class="lbtn" id="falGo">Девонро кушоед</button></div>`;$('#falGo').addEventListener('click',falOpen);$('#falGo').focus()};
+const falOpen=async()=>{const F=$('#fal .fal-b'),bk=F.querySelector('.book');bk?.classList.add('open');$('#falGo').disabled=true;$('#falGo').textContent='Кушода мешавад…';
+ const n=Math.floor(Math.random()*(FAL_N[0]+FAL_N[1])),c=n<FAL_N[0]?0:1,i=n<FAL_N[0]?n:n-FAL_N[0];
+ const wait=new Promise(r=>setTimeout(r,matchMedia('(prefers-reduced-motion: reduce)').matches?0:1100));
+ let g;try{await loadIdx('hafez');[g]=await Promise.all([getCh('hafez',c).then(d=>d[i]),wait])}catch(e){F.querySelector('.fal-in').insertAdjacentHTML('beforeend','<p class="small">Девон бор нашуд. Интернетро санҷед ва боз кӯшиш кунед.</p>');$('#falGo').disabled=false;$('#falGo').textContent='Боз кӯшиш кунед';bk?.classList.remove('open');return}
+ if(!$('#fal'))return;const id='hafez:'+c+':'+i,bs=[];for(let j=0;j<g.length;j+=2)bs.push(g.slice(j,j+2));
+ F.innerHTML=`<div class="fal-g"><p class="fal-l">Фоли шумо · Ғазали ${n+1}</p><ol class="fal-bs">${bs.map(b=>`<li><div class="tj">${b.map(l=>`<p>${esc(l[0])}</p>`).join('')}</div><div class="fa" lang="fa" dir="rtl">${b.map(l=>`<p>${esc(l[1])}</p>`).join('')}</div></li>`).join('')}</ol>
+<div class="fal-a"><button class="lbtn" id="falSh">Ба дӯстон фиристед</button><button class="lbtn ghost" id="falAg">Фоли дигар</button></div>
+<div class="fal-a2">${favBtn(id)}<button class="dGo" id="falRd">Дар девон хондан</button></div></div>`;
+ F.scrollTop=0;
+ $('#falAg').addEventListener('click',falNiyat);
+ $('#falRd').addEventListener('click',()=>{falClose();openAt('hafez',c,i)});
+ $('#falSh').addEventListener('click',async()=>{const t=falTxt(n+1,g);try{if(navigator.share){await navigator.share({title:'Фоли Ҳофиз',text:t});return}}catch(e){if(e.name==='AbortError')return}try{await navigator.clipboard.writeText(t);toast('Нусха гирифта шуд: ба дӯстон фиристед')}catch(e){toast('Нусха нашуд')}})};
+const falShow=()=>{if($('#fal'))return;const m=document.createElement('div');m.id='fal';m.className='fal';m.setAttribute('role','dialog');m.setAttribute('aria-modal','true');m.setAttribute('aria-label','Фоли Ҳофиз');
+ m.innerHTML=`<div class="fal-t"><button class="lx-x" aria-label="Пӯшидан">${ICON_X}</button></div><div class="fal-b"></div>`;document.body.appendChild(m);document.documentElement.classList.add('lx-on');
+ m.querySelector('.lx-x').addEventListener('click',falClose);addEventListener('keydown',falKey);falNiyat()};
+{const d=new Date();$('#yalda').hidden=!(d.getMonth()===11&&d.getDate()>=14&&d.getDate()<=22)}
+const VW={fol:'home','':'home',home:'home',tool:'home',omuzish:'learn',shoiron:'poets',pisandida:'fav'};
 const HD={home:['Шеъри форсу тоҷик бо ду хат','Матни кириллиро ба хати форсӣ табдил диҳед ва Рӯдакӣ, Фирдавсӣ, Хайём, Мавлоно, Саъдӣ ва Ҳофизро бо кириллӣ ва хати ниёгон паҳлӯи ҳам хонед.','خط'],tool:HD0,poets:['Шоирон','Шаш устоди шеъри форсу тоҷик: шоиреро интихоб кунед ва хонед.','شاعران'],learn:['Хати форсиро омӯзед','Дарсҳои кӯтоҳ ва бозимонанд: ҳар рӯз чанд дақиқа машқ кунед ва хати ниёгонро қадам ба қадам ёд гиред.','آموزش'],fav:['Писандидаҳо','Шеърҳое, ки бо ♥ нишон додаед. Онҳо танҳо дар ҳамин дастгоҳ нигоҳ дошта мешаванд.','برگزیده‌ها']};
 const route=()=>{const hs=location.hash.slice(1),k=KEYS[hs]||null,v=k?'lib':(VW[hs]||'home');
  $('#vHome').hidden=v!=='home';$('#vShn').hidden=v!=='lib';$('#vPoets').hidden=v!=='poets';$('#vFav').hidden=v!=='fav';$('#vLearn').hidden=v!=='learn';
@@ -898,7 +965,8 @@ const route=()=>{const hs=location.hash.slice(1),k=KEYS[hs]||null,v=k?'lib':(VW[
  const h=k?[LIB[k].h,LIB[k].p,LIB[k].b]:HD[v];$('#hT').textContent=h[0];$('#hP').textContent=h[1];$('#hB').textContent=h[2];
  if(k)openLib(k);else if(v==='home')drawHome();else if(v==='fav')drawFav();else if(v==='learn')window.KLearn?.show()};
 const toTool=()=>{if(location.hash==='#tool')requestAnimationFrame(()=>{$('#tool').scrollIntoView();src.focus({preventScroll:true})})};
-addEventListener('hashchange',()=>{route();scrollTo(0,0);toTool()});route();toTool();
+const toFal=()=>{if(location.hash==='#fol')falShow()};
+addEventListener('hashchange',()=>{if(location.hash==='#fol'&&!$('#vHome').hidden){falShow();return}route();scrollTo(0,0);toTool();toFal()});route();toTool();toFal();
 const start=data=>{let v=typeof data.t==='string'?data.t:null;if(v==null){try{v=localStorage.getItem('khat')}catch(e){}}src.value=v||EX[0][1];render();window.claude?.hot?.snapshot?.(()=>st);loadDict()};
 window.claude?.hot?.ready?window.claude.hot.ready(start):start(window.claude?.hot?.data??{});
 }
