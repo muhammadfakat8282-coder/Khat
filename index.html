@@ -668,7 +668,7 @@ nav.tabs{display:flex;align-items:center}nav.tabs .wrap{flex:1;min-width:0}
 </style>
 </head>
 <body>
-<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a><a class="tab" href="#nasr" id="tNasr">Наср</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div><button class="thm" id="thm" type="button"></button></nav>
+<nav class="tabs" aria-label="Қисмҳо"><div class="wrap"><a class="brand" href="#home">خط</a><span class="tl"><a class="tab" href="#omuzish" id="tLearn">Омӯзиш</a><a class="tab" href="#nasr" id="tNasr">Наср</a></span><span class="tl"><a class="tab" href="#rudaki" data-k="rudaki">Рӯдакӣ</a><a class="tab" href="#shohnoma" data-k="shn">Шоҳнома</a><a class="tab" href="#nosir" data-k="nosir">Носири Хусрав</a><a class="tab" href="#khayyom" data-k="khayyam">Хайём</a><a class="tab" href="#mavlono" data-k="rumi">Мавлоно</a><a class="tab" href="#sadi" data-k="saadi">Саъдӣ</a><a class="tab" href="#hofiz" data-k="hafez">Ҳофиз</a></span><span class="tl"><a class="tab" href="#pisandida" id="tFav">♥ Писандидаҳо</a></span></div><button class="thm" id="thm" type="button"></button></nav>
 <header class="band head">
 <div class="wrap">
 <div>
@@ -875,9 +875,10 @@ const LIB={
  hafez:{h:'Девони Ҳофиз',p:'Ғазалҳо ва рубоиёти Ҳофизи Шерозӣ бо кириллӣ ва бо хати аслӣ. Ғазал хонед ё фол кушоед.',b:'حافظ',dir:'hafez',per:10,unit:'шеър',sel:'Қисм',era:[[0,'Девон']],day:'Фоли рӯз',by:'Ҳофиз'},
  rumi:{h:'Мавлоно Ҷалолиддини Балхӣ',p:'Шаш дафтари «Маснавии маънавӣ», ғазалҳои «Девони Шамс» ва рубоиёт, бо ду хат.',b:'مولانا',dir:'rumi',per:10,unit:'шеър',sel:'Китоб',era:[[0,'Маснавии маънавӣ'],[6,'Девони Шамс']],day:'Шеъри рӯз',by:'Мавлоно'},
  saadi:{h:'Саъдии Шерозӣ',p:'Ҳикоятҳо ва шеърҳои «Гулистон», порчаҳо аз «Бӯстон» ва ғазалҳо, бо кириллӣ ва бо хати аслӣ.',b:'سعدی',dir:'saadi',per:10,unit:'порча',sel:'Қисм',era:[[0,'Гулистон'],[2,'Бӯстон'],[3,'Ғазалиёт']],fav:[1,3,4,5],prose:[0],day:'Шеъри рӯз',by:'Саъдӣ'},
+ nosir:{h:'Носири Хусрави Қубодиёнӣ',p:'Қасидаҳои Носири Хусрав, шоир ва ҷаҳонгарди аз Қубодиён, бо кириллӣ ва бо хати аслӣ.',b:'ناصرخسرو',dir:'nosir',per:5,unit:'қасида',sel:'Қисм',era:[[0,'Девон']],day:'Шеъри рӯз',by:'Носири Хусрав'},
  rudaki:{h:'Устод Рӯдакӣ',p:'Шеърҳо ва порчаҳои боқимондаи Абӯабдуллоҳи Рӯдакӣ, падари шеъри форсу тоҷик, бо кириллӣ ва бо хати аслӣ.',b:'رودکی',dir:'rudaki',per:20,unit:'шеър',sel:'Қисм',era:[[0,'Девон']],day:'Шеъри рӯз',by:'Абӯабдуллоҳи Рӯдакӣ'},
  khayyam:{h:'Рубоиёти Хайём',p:'Рубоиҳои Умари Хайём бо кириллӣ ва бо хати аслӣ.',b:'خیام',dir:'khayyam',per:20,unit:'рубоӣ',sel:'Қисм',era:[[0,'Рубоиёт']],day:'Рубоии рӯз',by:'Умари Хайём'}};
-const KEYS={sadi:'saadi',rudaki:'rudaki',shohnoma:'shn',hofiz:'hafez',mavlono:'rumi',mavlavi:'rumi',khayyom:'khayyam'};
+const KEYS={sadi:'saadi',nosir:'nosir',nosirkhusrav:'nosir',rudaki:'rudaki',shohnoma:'shn',hofiz:'hafez',mavlono:'rumi',mavlavi:'rumi',khayyom:'khayyam'};
 let SS={};try{SS=JSON.parse(localStorage.getItem('khat-lib'))||{};const o=JSON.parse(localStorage.getItem('khat-shn'));if(o&&!SS.shn)SS.shn=o}catch(e){}
 const sh={k:null,c:0,p:0,m:SS.m||'both',q:''};const IDX={},CACHE=new Map();
 const saveSh=()=>{if(sh.k)SS[sh.k]={c:sh.c,p:sh.p};SS.m=sh.m;try{localStorage.setItem('khat-lib',JSON.stringify(SS))}catch(e){}};
@@ -935,8 +936,8 @@ $('#pNext').addEventListener('click',()=>{sh.p++;drawCh();$('#chT').scrollIntoVi
 $('#cps').addEventListener('click',async e=>{const b=e.target.closest('.cpy');if(!b)return;const c=CACHE.get(sh.k+sh.c)[+b.dataset.i];const t=c.map(l=>l[0]).join('\n')+'\n\n'+c.map(l=>l[1]).join('\n')+'\n— '+L().by;try{await navigator.clipboard.writeText(t);toast('Нусха гирифта шуд')}catch(err){toast('Нусха нашуд')}});
 const HD0=['Тоҷикиро бо хати ниёгон бихонед',$('#hP').textContent,'خط نیاکان'];
 const HASH={};for(const h in KEYS)HASH[KEYS[h]]||=h;
-const PO=[['rudaki','رودکی','Рӯдакӣ','858–941','Девон'],['shn','فردوسی','Фирдавсӣ','940–1020','Шоҳнома'],['khayyam','خیام','Хайём','1048–1131','Рубоиёт'],['rumi','مولانا','Мавлоно','1207–1273','Маснавӣ · Девони Шамс'],['saadi','سعدی','Саъдӣ','с. 1210–1291','Гулистон · Бӯстон'],['hafez','حافظ','Ҳофиз','с. 1325–1390','Девон']];
-const NM=Object.fromEntries(PO.map(p=>[p[0],p[2]])),CNT={rudaki:492,shn:34103,khayyam:143,rumi:3383,saadi:1071,hafez:541};
+const PO=[['rudaki','رودکی','Рӯдакӣ','858–941','Девон'],['shn','فردوسی','Фирдавсӣ','940–1020','Шоҳнома'],['nosir','ناصرخسرو','Носири Хусрав','1004–1088','Девон'],['khayyam','خیام','Хайём','1048–1131','Рубоиёт'],['rumi','مولانا','Мавлоно','1207–1273','Маснавӣ · Девони Шамс'],['saadi','سعدی','Саъдӣ','с. 1210–1291','Гулистон · Бӯстон'],['hafez','حافظ','Ҳофиз','с. 1325–1390','Девон']];
+const NM=Object.fromEntries(PO.map(p=>[p[0],p[2]])),CNT={nosir:85,rudaki:492,shn:34103,khayyam:143,rumi:3383,saadi:1071,hafez:541};
 const cards=PO.map(([k,f,n,y,w])=>`<a class="poet" href="#${HASH[k]}"><span class="pf" lang="fa">${f}</span><b>${n}</b><span class="yr">${y}</span><span class="wk">${w} · ${nf(CNT[k])} ${LIB[k].unit}</span></a>`).join('');
 $('#poets').innerHTML=cards;$('#poets2').innerHTML=cards;
 const openAt=(k,c,i)=>{PEND={k,c,i};if(location.hash==='#'+HASH[k])openLib(k);else location.hash=HASH[k]};
@@ -1040,7 +1041,7 @@ const falShow=()=>{if($('#fal'))return;const m=document.createElement('div');m.i
  m.querySelector('.lx-x').addEventListener('click',falClose);addEventListener('keydown',falKey);falNiyat()};
 {const d=new Date();$('#yalda').hidden=!(d.getMonth()===11&&d.getDate()>=14&&d.getDate()<=22)}
 const VW={fol:'home','':'home',home:'home',tool:'home',omuzish:'learn',shoiron:'poets',pisandida:'fav'};
-const HD={home:['Шеъри форсу тоҷик бо ду хат','Матни кириллиро ба хати форсӣ табдил диҳед ва Рӯдакӣ, Фирдавсӣ, Хайём, Мавлоно, Саъдӣ ва Ҳофизро бо кириллӣ ва хати ниёгон паҳлӯи ҳам хонед.','خط'],tool:HD0,poets:['Шоирон','Шаш устоди шеъри форсу тоҷик: шоиреро интихоб кунед ва хонед.','شاعران'],learn:['Хати форсиро омӯзед','Дарсҳои кӯтоҳ ва бозимонанд: ҳар рӯз чанд дақиқа машқ кунед ва хати ниёгонро қадам ба қадам ёд гиред.','آموزش'],fav:['Писандидаҳо','Шеърҳое, ки бо ♥ нишон додаед. Онҳо танҳо дар ҳамин дастгоҳ нигоҳ дошта мешаванд.','برگزیده‌ها']};
+const HD={home:['Шеъри форсу тоҷик бо ду хат','Матни кириллиро ба хати форсӣ табдил диҳед ва Рӯдакӣ, Фирдавсӣ, Носири Хусрав, Хайём, Мавлоно, Саъдӣ ва Ҳофизро бо кириллӣ ва хати ниёгон паҳлӯи ҳам хонед.','خط'],tool:HD0,poets:['Шоирон','Ҳафт устоди шеъри форсу тоҷик: шоиреро интихоб кунед ва хонед.','شاعران'],learn:['Хати форсиро омӯзед','Дарсҳои кӯтоҳ ва бозимонанд: ҳар рӯз чанд дақиқа машқ кунед ва хати ниёгонро қадам ба қадам ёд гиред.','آموزش'],fav:['Писандидаҳо','Шеърҳое, ки бо ♥ нишон додаед. Онҳо танҳо дар ҳамин дастгоҳ нигоҳ дошта мешаванд.','برگزیده‌ها']};
 const route=()=>{const hs=location.hash.slice(1),k=KEYS[hs]||null,v=k?'lib':/^nasr(\/|$)/.test(hs)?'nasr':(VW[hs]||'home');
  $('#vHome').hidden=v!=='home';$('#vShn').hidden=v!=='lib';$('#vPoets').hidden=v!=='poets';$('#vFav').hidden=v!=='fav';$('#vLearn').hidden=v!=='learn';$('#vNasr').hidden=v!=='nasr';
  document.querySelectorAll('nav.tabs a.tab').forEach(a=>a.removeAttribute('aria-current'));
